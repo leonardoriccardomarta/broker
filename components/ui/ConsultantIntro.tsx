@@ -17,16 +17,26 @@ export function ConsultantIntro({
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       <div className="flex -space-x-2 overflow-hidden shrink-0">
-        {TEAM_MEMBERS.map((m) => (
-          <Image
-            key={m.id}
-            src={m.photo}
-            alt={m.name}
-            width={imgSize}
-            height={imgSize}
-            className="rounded-full object-cover ring-2 ring-white shadow-soft"
-          />
-        ))}
+        {TEAM_MEMBERS.map((m) =>
+          m.photo ? (
+            <Image
+              key={m.id}
+              src={m.photo}
+              alt={m.name}
+              width={imgSize}
+              height={imgSize}
+              className="rounded-full object-cover ring-2 ring-white shadow-soft"
+            />
+          ) : (
+            <div
+              key={m.id}
+              style={{ width: imgSize, height: imgSize }}
+              className="flex items-center justify-center rounded-full bg-gradient-to-br from-midnight to-primary text-[10px] font-bold text-white ring-2 ring-white shadow-soft"
+            >
+              {m.initials}
+            </div>
+          ),
+        )}
       </div>
       <div className="min-w-0">
         {showName ? (

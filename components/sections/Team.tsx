@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Phone, MessageCircle, Shield } from "lucide-react";
+import { Phone, MessageCircle, Shield, User } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -28,15 +28,24 @@ export function Team() {
                 <article className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-soft transition-all hover:border-primary/40 hover:shadow-card">
                   <div>
                     <div className="flex items-center gap-4">
-                      <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
-                        <Image
-                          src={member.photo}
-                          alt={`${member.name} - ${member.role}`}
-                          fill
-                          sizes="96px"
-                          className="object-cover object-top"
-                        />
-                      </div>
+                      {member.photo ? (
+                        <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
+                          <Image
+                            src={member.photo}
+                            alt={`${member.name} - ${member.role}`}
+                            fill
+                            sizes="96px"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                      ) : (
+                        <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 flex flex-col items-center justify-center rounded-xl border border-primary/20 bg-gradient-to-br from-midnight via-primary to-primary-dark shadow-sm text-white">
+                          <User className="h-7 w-7 sm:h-8 sm:w-8 text-white/90" />
+                          <span className="mt-1 text-[11px] sm:text-xs font-bold tracking-widest text-sky-200 uppercase">
+                            {member.initials}
+                          </span>
+                        </div>
+                      )}
 
                       <div className="min-w-0 flex-1">
                         <h3 className="text-xl font-bold tracking-tight text-midnight">

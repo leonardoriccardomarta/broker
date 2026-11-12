@@ -42,6 +42,7 @@ export const TEAM_MEMBERS = [
     role: "Mediatore Creditizio",
     company: "Euroansa S.p.A.",
     photo: "/team/filippo-carriero.jpg",
+    initials: "FC",
     oamNumber: "OAM M191",
   },
   {
@@ -49,7 +50,8 @@ export const TEAM_MEMBERS = [
     name: "Marco Gorla",
     role: "Mediatore Creditizio",
     company: "Euroansa S.p.A.",
-    photo: "/team/marco-gorla.jpg",
+    photo: null as string | null,
+    initials: "MG",
     oamNumber: "OAM M191",
   },
 ] as const;

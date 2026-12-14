@@ -69,15 +69,6 @@ export const CLIENT_GALLERY = [
     tag: "Prima casa",
     objectPosition: "object-top",
   },
-  {
-    id: "giovane-famiglia-casa",
-    src: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__4__4f56b5d4.jpeg",
-    alt: "Giovane famiglia sorridente tra gli scatoloni del trasloco nella prima casa acquistata con mutuo",
-    caption: "Nuovi inizi con mutuo prima casa",
-    location: "Martesana e provincia di Milano",
-    tag: "Mutuo Giovani",
-    objectPosition: "object-center",
-  },
 ] as const;
 
 export const SECTION_IDS = {
@@ -356,6 +347,32 @@ export const REVIEWS = [
     advisor: "Marco Gorla",
     challenge: "Redditi da partita IVA e due finanziamenti già in corso",
     text: "Con partita IVA e due finanziamenti aperti temevo un rifiuto. Hanno analizzato i bilanci prima di presentare la pratica e costruito una soluzione sostenibile approvata al primo invio.",
+  },
+  {
+    id: "melzo-prima-casa",
+    category: "prima-casa" as const,
+    name: "Chiara e Matteo V.",
+    profile: "Giovane coppia prima casa",
+    town: "Melzo (MI)",
+    service: "Mutuo Prima Casa",
+    outcome: "Tasso fisso bloccato",
+    metricLabel: "Soluzione",
+    advisor: "Filippo Carriero",
+    challenge: "Tempi stretti sul compromesso e necessità di un tasso chiaro",
+    text: "Ci hanno spiegato ogni spesa reale senza sorprese, gestendo banca, perizia e notaio fino al giorno delle chiavi. Professionalità e disponibilità rare.",
+  },
+  {
+    id: "cernusco-cessione",
+    category: "surroga" as const,
+    name: "Roberto G.",
+    profile: "Dipendente statale",
+    town: "Cernusco sul Naviglio (MI)",
+    service: "Surroga + Riequilibrio",
+    outcome: "-190 €/mese totali",
+    metricLabel: "Risparmio mensile",
+    advisor: "Marco Gorla",
+    challenge: "Mutuo e prestito auto che pesavano sul bilancio familiare",
+    text: "In un solo incontro in ufficio a Inzago abbiamo rivisto il mutuo e alleggerito le spese mensili. Chiari fin dal primo minuto, nessuna promessa irrealistica.",
   },
 ] as const;
 

@@ -127,6 +127,26 @@
   display: none;
 }
 
+@keyframes marqueeReviews {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-reviews {
+  display: flex;
+  width: max-content;
+  animation: marqueeReviews 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reviews:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

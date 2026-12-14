@@ -1,70 +1,92 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { ChevronDown } from "lucide-react";
 import { SectionContainer } from "@/components/ui/SectionContainer";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FAQS, SECTION_IDS } from "@/lib/constants";
+import { BRAND, FAQS, SECTION_IDS } from "@/lib/constants";
 
 export function QuickFaq() {
-  const [openId, setOpenId] = useState<string | null>("gratuita");
+  const [openId, setOpenId] = useState<string | null>(FAQS[0].id);
 
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <section id={SECTION_IDS.faq} className="py-16 md:py-20 bg-white border-b border-slate-200/80">
+    <section
+      id={SECTION_IDS.faq}
+      className="bg-surface-light py-16 md:py-24"
+    >
       <SectionContainer>
-        <FadeIn>
-          <SectionHeading
-            eyebrow="Domande Frequenti"
-            title="FAQ Rapide"
-            subtitle="Tutto quello che c'è da sapere sulla consulenza e sull'iter del mutuo prima di prenotare."
-          />
-        </FadeIn>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Heading + Territorial Coverage for SEO/GEO */}
+          <div className="lg:col-span-4">
+            <p className="text-sm font-medium text-primary">
+              Domande frequenti
+            </p>
+            <h2 className="mt-2.5 font-display text-2xl font-bold leading-[1.15] tracking-tight text-midnight text-balance sm:text-3xl">
+              Risposte chiare prima di scegliere il mutuo
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+              Tutte le informazioni essenziali su costi, tempi di prefattibilità,
+              garanzia CONSAP, contratti di lavoro e operatività sul territorio.
+            </p>
 
-        {/* 3-4 collapsible questions addressing costs, timings, and feasibility */}
-        <div className="mt-10 max-w-3xl mx-auto space-y-3.5">
-          {FAQS.map((faq, index) => {
-            const isOpen = openId === faq.id;
+            {/* Territorial GEO Authority Block */}
+            <div className="mt-8 rounded-xl border border-slate-200 bg-white p-5">
+              <h3 className="font-display text-sm font-bold text-midnight">
+                Area operativa · {BRAND.name}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted">
+                Consulenza mutui in presenza su appuntamento a Inzago e online
+                per privati e famiglie in tutta la Lombardia:
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-slate-700">
+                {BRAND.territories.join(" · ")}
+              </p>
+            </div>
+          </div>
 
-            return (
-              <FadeIn key={faq.id} delay={index * 50}>
-                <div
-                  className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
-                    isOpen
-                      ? "border-primary/40 bg-slate-50/70 shadow-soft"
-                      : "border-slate-200/90 bg-white hover:border-slate-300"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggle(faq.id)}
-                    className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="flex items-center gap-3 text-sm sm:text-base font-bold text-midnight">
-                      <HelpCircle className={`h-4 w-4 shrink-0 ${isOpen ? "text-primary" : "text-slate-400"}`} />
-                      <span>{faq.question}</span>
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-primary" : ""
-                      }`}
-                    />
-                  </button>
+          {/* Right: Hairline-divided Accessible FAQ List */}
+          <div className="lg:col-span-8">
+            <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-5 sm:px-7">
+              {FAQS.map((faq) => {
+                const isOpen = openId === faq.id;
 
-                  {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm leading-relaxed text-slate-600 border-t border-slate-100">
+                return (
+                  <div key={faq.id} className="py-5">
+                    <button
+                      type="button"
+                      onClick={() => toggle(faq.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${faq.id}`}
+                      className="flex w-full items-center justify-between gap-4 text-left"
+                    >
+                      <span className="font-display text-sm font-semibold text-midnight sm:text-base">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-muted transition-transform duration-150 ${
+                          isOpen ? "rotate-180 text-primary" : ""
+                        }`}
+                      />
+                    </button>
+
+                    <div
+                      id={`faq-panel-${faq.id}`}
+                      className={
+                        isOpen
+                          ? "mt-3 text-sm leading-relaxed text-muted"
+                          : "sr-only"
+                      }
+                    >
                       {faq.answer}
                     </div>
-                  )}
-                </div>
-              </FadeIn>
-            );
-          })}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </SectionContainer>
     </section>

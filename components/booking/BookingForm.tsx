@@ -4,19 +4,22 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { addDays, format, parseISO } from "date-fns";
 import { it } from "date-fns/locale";
 import {
-  Calendar,
+  AlertCircle,
   CheckCircle2,
   Clock,
   Loader2,
-  Phone,
-  User,
 } from "lucide-react";
 import Link from "next/link";
 import { MiniCalendar } from "@/components/booking/MiniCalendar";
 import { Button } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
 import { clientBookingConfig as defaults } from "@/lib/booking/client-config";
-import { PRIVACY_PATH } from "@/lib/constants";
+import {
+  EMPLOYMENT_TYPES,
+  PRIVACY_PATH,
+  getEmploymentTypeLabel,
+  type EmploymentType,
+} from "@/lib/constants";
 import { parseDateKey } from "@/lib/booking/parse-date";
 
 type Slot = {
@@ -33,7 +36,9 @@ type BookingUiConfig = {
   workingDays: number[];
 };
 
-function buildDateOptions(config: BookingUiConfig): { value: string; label: string }[] {
+function buildDateOptions(
+  config: BookingUiConfig,
+): { value: string; label: string }[] {
   const options: { value: string; label: string }[] = [];
   const today = new Date();
 
@@ -52,6 +57,17 @@ function buildDateOptions(config: BookingUiConfig): { value: string; label: stri
   return options;
 }
 
+function formatNumberInput(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (!digits) return "";
+  return new Intl.NumberFormat("it-IT").format(Number(digits));
+}
+
+function parseNumberInput(formatted: string): number {
+  const digits = formatted.replace(/\D/g, "");
+  return digits ? Number(digits) : 0;
+}
+
 export function BookingForm() {
   const [uiConfig, setUiConfig] = useState<BookingUiConfig>(defaults);
   const dateOptions = useMemo(() => buildDateOptions(uiConfig), [uiConfig]);
@@ -67,12 +83,24 @@ export function BookingForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [employmentType, setEmploymentType] = useState<EmploymentType>(
+    "dipendente_indeterminato",
+  );
+  const [propertyPriceInput, setPropertyPriceInput] = useState("");
+  const [mortgageAmountInput, setMortgageAmountInput] = useState("");
   const [note, setNote] = useState("");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const selectedDateLabel = selectedDate
     ? format(parseDateKey(selectedDate), "EEEE d MMMM", { locale: it })
     : "";
+
+  const propertyPriceNum = parseNumberInput(propertyPriceInput);
+  const mortgageAmountNum = parseNumberInput(mortgageAmountInput);
+  const estimatedLtv =
+    propertyPriceNum > 0 && mortgageAmountNum > 0
+      ? Math.round((mortgageAmountNum / propertyPriceNum) * 100)
+      : null;
 
   const loadSlots = useCallback(async (nextDate: string) => {
     if (!nextDate) return;
@@ -86,14 +114,16 @@ export function BookingForm() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error ?? "Errore nel caricamento");
+        throw new Error(data.error ?? "Errore nel caricamento degli orari.");
       }
 
       setSlots(data.slots ?? []);
     } catch (err) {
       setSlots([]);
       setError(
-        err instanceof Error ? err.message : "Impossibile caricare le fasce.",
+        err instanceof Error
+          ? err.message
+          : "Impossibile caricare le fasce orarie.",
       );
     } finally {
       setLoadingSlots(false);
@@ -117,6 +147,16 @@ export function BookingForm() {
     e.preventDefault();
     if (!selectedSlot) return;
 
+    if (mortgageAmountNum < 5000) {
+      setError("Inserisci l'importo del mutuo richiesto (es. 160.000 €).");
+      return;
+    }
+
+    if (propertyPriceNum > 0 && propertyPriceNum < 10000) {
+      setError("Inserisci un costo casa valido (es. 220.000 €).");
+      return;
+    }
+
     setSubmitting(true);
     setError(null);
 
@@ -129,6 +169,9 @@ export function BookingForm() {
           name,
           email,
           phone,
+          employmentType,
+          propertyPrice: propertyPriceNum > 0 ? propertyPriceNum : undefined,
+          mortgageAmount: mortgageAmountNum,
           note,
           privacyAccepted,
         }),
@@ -137,7 +180,7 @@ export function BookingForm() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error ?? "Prenotazione non riuscita");
+        throw new Error(data.error ?? "Prenotazione non riuscita.");
       }
 
       setStep("success");
@@ -152,48 +195,84 @@ export function BookingForm() {
   }
 
   if (step === "success" && selectedSlot) {
-    const when = format(parseISO(selectedSlot.start), "EEEE d MMMM 'alle' HH:mm", {
-      locale: it,
-    });
+    const when = format(
+      parseISO(selectedSlot.start),
+      "EEEE d MMMM 'alle' HH:mm",
+      { locale: it },
+    );
 
     return (
-      <div className="rounded-3xl bg-white p-8 text-center shadow-feature md:p-10">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-light text-accent">
-          <CheckCircle2 className="h-8 w-8" />
+      <div className="rounded-xl border border-slate-200 bg-white p-8 text-left shadow-card md:p-10">
+        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-success-light text-accent">
+          <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="mt-6 text-2xl font-semibold text-midnight">
-          Prenotazione confermata
+        <h3 className="mt-5 font-display text-2xl font-bold text-midnight">
+          Prima consulenza prenotata
         </h3>
-        <p className="mt-3 text-black/65">
-          Preferenza registrata per{" "}
-          <span className="font-medium text-midnight">{when}</span>.
+        <p className="mt-2 text-base text-muted leading-relaxed">
+          Abbiamo registrato la tua richiesta per{" "}
+          <span className="font-semibold capitalize text-midnight">{when}</span>
+          . Filippo Carriero o Marco Gorla ti ricontatterà prima
+          dell&apos;appuntamento per confermare modalità e dettagli.
         </p>
-        <p className="mt-2 text-sm text-black/50">
-          Ti contatterò al più presto per confermare, prima dell&apos;appuntamento.
-        </p>
+
+        <dl className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-200 pt-5 text-sm sm:grid-cols-2">
+          <div>
+            <dt className="text-xs text-muted">Situazione lavorativa</dt>
+            <dd className="mt-0.5 font-semibold text-midnight">
+              {getEmploymentTypeLabel(employmentType)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-muted">Importo mutuo richiesto</dt>
+            <dd className="mt-0.5 font-semibold tabular-nums text-midnight">
+              {mortgageAmountInput} €
+              {propertyPriceInput ? ` (Casa: ${propertyPriceInput} €)` : ""}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-6">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => {
+              setStep("datetime");
+              setSelectedSlot(null);
+              setError(null);
+            }}
+          >
+            Prenota un altro orario
+          </Button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-soft sm:rounded-3xl sm:p-6 md:p-8">
-      <div className="mb-6 flex items-center gap-3">
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <Calendar className="h-5 w-5" />
-        </div>
-        <div className="text-left">
-          <p className="font-semibold text-midnight">Prenota consulenza gratuita</p>
-          <p className="text-sm text-black/55">
-            Scegli giorno e orario ({uiConfig.slotDurationMinutes} min)
+    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-card sm:p-7 md:p-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-5">
+        <div>
+          <h3 className="font-display text-lg font-bold text-midnight sm:text-xl">
+            Prenota la prima consulenza gratuita
+          </h3>
+          <p className="mt-1 text-sm text-muted">
+            Durata {uiConfig.slotDurationMinutes} min · Ufficio a Inzago o
+            videoconsulenza
           </p>
         </div>
+        <span className="text-xs font-semibold tabular-nums text-primary">
+          {step === "datetime" ? "Fase 1 di 2 · Data e ora" : "Fase 2 di 2 · Dati pratica"}
+        </span>
       </div>
 
       {step === "datetime" && (
         <div className="space-y-6">
-          <div className="grid gap-6 md:grid-cols-2 items-start">
+          <div className="grid items-start gap-6 md:grid-cols-2">
             <div>
-              <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-midnight">1. Scegli il giorno</p>
+              <p className="mb-2.5 text-sm font-semibold text-midnight">
+                1. Scegli il giorno
+              </p>
               <MiniCalendar
                 selectedDate={selectedDate}
                 onSelect={setDate}
@@ -203,21 +282,24 @@ export function BookingForm() {
             </div>
 
             <div>
-              <p className="mb-1 text-xs font-bold uppercase tracking-wider text-midnight">2. Orari disponibili</p>
+              <p className="mb-1 text-sm font-semibold text-midnight">
+                2. Scegli la fascia oraria
+              </p>
               {selectedDateLabel && (
-                <p className="mb-2.5 text-xs capitalize text-slate-500 font-medium">
+                <p className="mb-2.5 text-xs font-medium capitalize text-muted">
                   {selectedDateLabel}
                 </p>
               )}
 
               {loadingSlots ? (
-                <div className="flex min-h-[260px] items-center justify-center gap-2 rounded-2xl bg-slate-50 text-slate-500 text-sm">
-                  <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                  Caricamento orari...
+                <div className="flex min-h-[250px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-surface-light text-sm text-muted">
+                  <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                  <span>Caricamento orari...</span>
                 </div>
               ) : slots.length === 0 ? (
-                <div className="flex min-h-[260px] items-center justify-center rounded-2xl bg-slate-50 px-4 text-center text-sm text-slate-500">
-                  Nessun orario disponibile per questo giorno.
+                <div className="flex min-h-[250px] items-center justify-center rounded-xl border border-slate-200 bg-surface-light px-4 text-center text-sm text-muted">
+                  Nessuna fascia disponibile per questo giorno. Seleziona
+                  un&apos;altra data.
                 </div>
               ) : (
                 <div className="grid max-h-[270px] grid-cols-2 gap-2 overflow-y-auto pr-1">
@@ -228,14 +310,18 @@ export function BookingForm() {
                         key={slot.start}
                         type="button"
                         onClick={() => setSelectedSlot(slot)}
-                        className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
+                        className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold tabular-nums transition-colors ${
                           active
-                            ? "border-primary bg-primary text-white shadow-md shadow-primary/20"
-                            : "border-slate-200 bg-white text-midnight hover:border-primary/40 hover:bg-primary/5"
+                            ? "border-primary bg-primary text-white"
+                            : "border-slate-200 bg-white text-midnight hover:border-primary/50 hover:bg-surface-light"
                         }`}
                       >
-                        <Clock className={`h-3.5 w-3.5 ${active ? "text-white" : "text-primary"}`} />
-                        {slot.label}
+                        <Clock
+                          className={`h-3.5 w-3.5 ${
+                            active ? "text-white" : "text-primary"
+                          }`}
+                        />
+                        <span>{slot.label}</span>
                       </button>
                     );
                   })}
@@ -245,98 +331,228 @@ export function BookingForm() {
           </div>
 
           {error && (
-            <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
-              {error}
-            </p>
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
           )}
 
           <Button
             type="button"
             variant="primary"
+            size="lg"
             className="w-full"
             disabled={!selectedSlot}
-            onClick={() => setStep("details")}
+            onClick={() => {
+              setError(null);
+              setStep("details");
+            }}
           >
-            Continua
+            Continua ai dettagli del mutuo
           </Button>
         </div>
       )}
 
       {step === "details" && selectedSlot && (
-        <form onSubmit={handleSubmit} className="space-y-4 text-left">
-          <p className="rounded-2xl bg-slate-50 px-4 py-3 text-sm text-black/65">
-            {format(parseISO(selectedSlot.start), "EEEE d MMMM 'alle' HH:mm", {
-              locale: it,
-            })}
-          </p>
+        <form onSubmit={handleSubmit} className="space-y-5 text-left">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-surface-light px-4 py-3 text-sm">
+            <span className="font-semibold capitalize text-midnight">
+              {format(parseISO(selectedSlot.start), "EEEE d MMMM 'alle' HH:mm", {
+                locale: it,
+              })}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setError(null);
+                setStep("datetime");
+              }}
+              className="text-xs font-semibold text-primary hover:underline"
+            >
+              Cambia orario
+            </button>
+          </div>
+
+          {/* Situazione lavorativa */}
+          <fieldset>
+            <legend className="mb-2 block text-sm font-semibold text-midnight">
+              Situazione lavorativa *
+            </legend>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {EMPLOYMENT_TYPES.map((option) => {
+                const active = employmentType === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setEmploymentType(option.value)}
+                    className={`min-h-[44px] rounded-lg border px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                      active
+                        ? "border-primary bg-primary/5 font-semibold text-midnight ring-1 ring-primary"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-surface-light"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          {/* Costo casa & Importo mutuo */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="propertyPrice"
+                className="mb-1.5 block text-sm font-semibold text-midnight"
+              >
+                Costo della casa (€)
+              </label>
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm font-semibold text-muted">
+                  €
+                </span>
+                <input
+                  id="propertyPrice"
+                  type="text"
+                  inputMode="numeric"
+                  value={propertyPriceInput}
+                  onChange={(e) =>
+                    setPropertyPriceInput(formatNumberInput(e.target.value))
+                  }
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-sm tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  placeholder="es. 220.000"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="mortgageAmount"
+                className="mb-1.5 block text-sm font-semibold text-midnight"
+              >
+                Importo mutuo richiesto (€) *
+              </label>
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm font-semibold text-muted">
+                  €
+                </span>
+                <input
+                  id="mortgageAmount"
+                  type="text"
+                  inputMode="numeric"
+                  required
+                  value={mortgageAmountInput}
+                  onChange={(e) =>
+                    setMortgageAmountInput(formatNumberInput(e.target.value))
+                  }
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-sm tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  placeholder="es. 175.000"
+                />
+              </div>
+            </div>
+          </div>
+
+          {estimatedLtv !== null && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-surface-light px-4 py-2.5 text-xs">
+              <span className="text-muted">
+                Percentuale finanziata (LTV stimato):{" "}
+                <strong className="tabular-nums text-midnight">
+                  {estimatedLtv}%
+                </strong>
+              </span>
+              <span className="font-medium text-primary">
+                {estimatedLtv <= 80
+                  ? "Fascia mutuo ordinario"
+                  : estimatedLtv <= 100
+                    ? "Valutabile con Garanzia CONSAP"
+                    : "Verificheremo le opzioni in consulenza"}
+              </span>
+            </div>
+          )}
+
+          {/* Dati anagrafici */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="name"
+                className="mb-1.5 block text-sm font-semibold text-midnight"
+              >
+                Nome e cognome *
+              </label>
+              <input
+                id="name"
+                required
+                autoComplete="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                placeholder="Mario Rossi"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="email"
+                className="mb-1.5 block text-sm font-semibold text-midnight"
+              >
+                Email *
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                placeholder="mario.rossi@email.it"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="phone"
+                className="mb-1.5 block text-sm font-semibold text-midnight"
+              >
+                Telefono *
+              </label>
+              <input
+                id="phone"
+                type="tel"
+                required
+                autoComplete="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                placeholder="333 1234567"
+              />
+            </div>
+          </div>
 
           <div>
             <label
-              htmlFor="name"
-              className="mb-1.5 flex items-center gap-2 text-sm font-medium text-midnight"
+              htmlFor="note"
+              className="mb-1.5 block text-sm font-semibold text-midnight"
             >
-              <User className="h-4 w-4" />
-              Nome e cognome
-            </label>
-            <input
-              id="name"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-              placeholder="Mario Rossi"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-midnight">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-              placeholder="mario@email.it"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="phone"
-              className="mb-1.5 flex items-center gap-2 text-sm font-medium text-midnight"
-            >
-              <Phone className="h-4 w-4" />
-              Telefono
-            </label>
-            <input
-              id="phone"
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-              placeholder="333 1234567"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="note" className="mb-1.5 block text-sm font-medium text-midnight">
-              Di cosa hai bisogno? (opzionale)
+              Note aggiuntive (opzionale)
             </label>
             <textarea
               id="note"
-              rows={3}
+              rows={2}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-              placeholder="Es. mutuo prima casa, surroga, prestito personale..."
+              className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+              placeholder="Es. prima casa a Inzago, surroga, preferenza telefonica o in ufficio..."
             />
           </div>
 
-          <label className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-black/65">
+          <label className="flex items-start gap-3 rounded-lg border border-slate-200 bg-surface-light px-4 py-3 text-xs leading-relaxed text-muted">
             <input
               type="checkbox"
               required
@@ -345,23 +561,27 @@ export function BookingForm() {
               className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-primary focus:ring-primary/30"
             />
             <span>
-              Ho letto l&apos;{" "}
+              Ho letto l&apos;
               <Link
                 href={PRIVACY_PATH}
                 target="_blank"
-                className="font-medium text-primary hover:underline"
+                className="font-semibold text-primary hover:underline"
               >
                 informativa privacy
               </Link>{" "}
               e acconsento al trattamento dei miei dati per gestire la
-              prenotazione.
+              prenotazione della prima consulenza gratuita.
             </span>
           </label>
 
           {error && (
-            <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
-              {error}
-            </p>
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
           )}
 
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -369,7 +589,10 @@ export function BookingForm() {
               type="button"
               variant="secondary"
               className="w-full sm:w-auto"
-              onClick={() => setStep("datetime")}
+              onClick={() => {
+                setError(null);
+                setStep("datetime");
+              }}
             >
               Indietro
             </Button>
@@ -380,12 +603,12 @@ export function BookingForm() {
               disabled={submitting || !privacyAccepted}
             >
               {submitting ? (
-                <span className="inline-flex items-center">
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Prenotazione...
+                <span className="inline-flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Registrazione in corso...</span>
                 </span>
               ) : (
-                "Conferma prenotazione"
+                "Conferma prima consulenza gratuita"
               )}
             </Button>
           </div>

@@ -1,23 +1,23 @@
 import { Hero } from "@/components/sections/Hero";
-import { Team } from "@/components/sections/Team";
 import { Services } from "@/components/sections/Services";
 import { PainPoints } from "@/components/sections/PainPoints";
 import { Process } from "@/components/sections/Process";
+import { Team } from "@/components/sections/Team";
 import { LocalReviews } from "@/components/sections/LocalReviews";
-import { QuickFaq } from "@/components/sections/QuickFaq";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { QuickFaq } from "@/components/sections/QuickFaq";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Team />
       <Services />
       <PainPoints />
       <Process />
+      <Team />
       <LocalReviews />
-      <QuickFaq />
       <FinalCta />
+      <QuickFaq />
     </>
   );
 }

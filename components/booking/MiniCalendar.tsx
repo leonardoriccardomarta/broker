@@ -67,16 +67,16 @@ export function MiniCalendar({
   const canGoPrev = isSameMonth(viewMonth, today) || viewMonth > today;
 
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4">
-      <div className="mb-4 flex items-center justify-between">
+    <div className="rounded-xl border border-slate-200 bg-surface-light p-4">
+      <div className="mb-3 flex items-center justify-between">
         <button
           type="button"
           onClick={() => setViewMonth((m) => subMonths(m, 1))}
           disabled={!canGoPrev}
-          className="flex h-9 w-9 items-center justify-center rounded-xl text-midnight transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
           aria-label="Mese precedente"
         >
-          <ChevronLeft className="h-5 w-5" />
+          <ChevronLeft className="h-4 w-4" />
         </button>
         <p className="text-sm font-semibold capitalize text-midnight">
           {format(viewMonth, "MMMM yyyy", { locale: it })}
@@ -84,10 +84,10 @@ export function MiniCalendar({
         <button
           type="button"
           onClick={() => setViewMonth((m) => addMonths(m, 1))}
-          className="flex h-9 w-9 items-center justify-center rounded-xl text-midnight transition hover:bg-white"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white"
           aria-label="Mese successivo"
         >
-          <ChevronRight className="h-5 w-5" />
+          <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
@@ -95,7 +95,7 @@ export function MiniCalendar({
         {WEEKDAYS.map((day) => (
           <div
             key={day}
-            className="py-1 text-[11px] font-semibold uppercase tracking-wide text-black/40"
+            className="py-1 text-xs font-medium text-muted"
           >
             {day}
           </div>
@@ -115,15 +115,15 @@ export function MiniCalendar({
               disabled={!available}
               onClick={() => onSelect(key)}
               className={[
-                "relative mx-auto flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium transition",
-                !inMonth && "text-black/20",
-                inMonth && !available && "cursor-not-allowed text-black/25",
+                "relative mx-auto flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium tabular-nums transition-colors",
+                !inMonth && "text-slate-300",
+                inMonth && !available && "cursor-not-allowed text-slate-300",
                 inMonth &&
                   available &&
                   !isSelected &&
                   "text-midnight hover:bg-primary/10",
-                isSelected && "bg-primary text-white shadow-md shadow-primary/25",
-                isToday && !isSelected && available && "ring-2 ring-primary/30 ring-offset-1",
+                isSelected && "bg-primary text-white font-semibold",
+                isToday && !isSelected && available && "ring-1 ring-primary/50",
               ]
                 .filter(Boolean)
                 .join(" ")}

@@ -1,5 +1,5 @@
 const DEFAULT_WHATSAPP_MESSAGE =
-  "Buongiorno, vorrei richiedere informazioni per una consulenza mutui con l'Ufficio Euroansa di Inzago.";
+  "Buongiorno, vorrei prenotare una prima consulenza gratuita sui mutui con Filippo Carriero e Marco Gorla (ChiaveMutuo).";
 
 export type ContactLinks = {
   telHref: string;

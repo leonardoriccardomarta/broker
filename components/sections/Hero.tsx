@@ -1,127 +1,123 @@
-import Image from "next/image";
-import { MessageCircle, Calendar, Phone, CheckCircle2, ShieldCheck } from "lucide-react";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { BOOKING_HREF, HERO } from "@/lib/constants";
+import {
+  BOOKING_HREF,
+  BRAND,
+  EDITORIAL_IMAGES,
+  HERO,
+  HERO_METRICS,
+} from "@/lib/constants";
 import { getContactLinks } from "@/lib/contact";
 
 export function Hero() {
   const contact = getContactLinks();
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/60 pt-24 pb-16 md:pt-32 md:pb-24 border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Direct High-Converting Copy */}
-          <FadeIn className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1 shadow-soft">
-              <span className="flex h-2 w-2 rounded-full bg-primary" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-midnight">
-                {HERO.eyebrow}
-              </span>
+    <section className="bg-white pt-16">
+      {/* Main 2-column institutional split */}
+      <div className="bg-surface-light border-b border-slate-200">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8 lg:py-20">
+          <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left column: Clear editorial proposition */}
+            <div className="flex flex-col justify-center lg:col-span-6">
+              <p className="text-sm font-medium text-primary">{HERO.kicker}</p>
+
+              <h1 className="mt-3 font-display text-3xl font-bold leading-[1.12] tracking-tight text-midnight text-balance sm:text-4xl lg:text-[3.15rem]">
+                {HERO.headline}
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+                {HERO.subheadline}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button
+                  href={BOOKING_HREF}
+                  variant="primary"
+                  size="lg"
+                  className="gap-2"
+                >
+                  <span>{HERO.bookingCta}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </Button>
+
+                {contact?.whatsappHref && (
+                  <a
+                    href={contact.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-accent/30 bg-white px-5 text-sm font-semibold text-accent whitespace-nowrap transition-colors hover:bg-success-light"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    <span>{HERO.whatsappCta}</span>
+                  </a>
+                )}
+
+                {contact?.telHref && (
+                  <a
+                    href={contact.telHref}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-midnight whitespace-nowrap transition-colors hover:border-midnight"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-primary" />
+                    <span>{HERO.callCta}</span>
+                  </a>
+                )}
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-200 pt-5 text-xs text-muted">
+                <span className="font-semibold text-midnight">
+                  {BRAND.founders}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>Consulenza mutui indipendente</span>
+                <span aria-hidden="true">·</span>
+                <span>In ufficio a Inzago o in videochiamata</span>
+              </div>
             </div>
 
-            <h1 className="mt-4 text-3xl font-extrabold leading-[1.18] tracking-tight text-midnight text-balance sm:text-4xl lg:text-5xl">
-              {HERO.headline}
-            </h1>
-
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
-              {HERO.subheadline}
-            </p>
-
-            {/* Badges Required */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-medium text-slate-800">
-              {HERO.badges.map((badge) => (
-                <div
-                  key={badge}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-soft"
-                >
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <span>{badge}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Direct High-Converting CTA Buttons */}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button
-                href={BOOKING_HREF}
-                variant="primary"
-                className="py-3.5 px-6 shadow-sm text-sm font-bold text-center"
-              >
-                <Calendar className="mr-2 h-4 w-4" />
-                {HERO.bookingCta}
-              </Button>
-
-              {contact?.whatsappHref && (
-                <a
-                  href={contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-600 bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-soft transition-colors hover:bg-emerald-700"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {HERO.whatsappCta}
-                </a>
-              )}
-
-              {contact?.telHref && (
-                <a
-                  href={contact.telHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm font-semibold text-midnight shadow-soft transition-colors hover:bg-slate-50"
-                >
-                  <Phone className="h-4 w-4 text-primary" />
-                  Chiama
-                </a>
-              )}
-            </div>
-
-            <p className="mt-4 text-xs text-slate-500">
-              Filippo Carriero e Marco Gorla · Mediatori Creditizi (Euroansa S.p.A. · OAM M191)
-            </p>
-          </FadeIn>
-
-          {/* Right Column: Exact clean model house with keys from 6a22f90 */}
-          <FadeIn delay={80} className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card">
-                <div className="relative h-64 sm:h-80 w-full overflow-hidden">
-                  <Image
-                    src="/images/photos/hero-keys.jpg"
-                    alt="Acquisto casa e chiavi dell'immobile a Inzago"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-midnight/65 via-midnight/15 to-transparent" />
-
-                  <div className="absolute top-4 left-4 rounded-lg bg-midnight/85 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-white shadow-sm flex items-center gap-1.5">
-                    <ShieldCheck className="h-3.5 w-3.5 text-sky-400" />
-                    <span>Inzago e Martesana</span>
-                  </div>
-
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <p className="text-xs uppercase tracking-wider text-slate-200 font-semibold">
-                      Ufficio di Inzago
-                    </p>
-                    <p className="text-base font-bold leading-tight">
-                      La serenità del mutuo giusto per la tua casa
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-white border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-midnight">
-                    Oltre 25 banche partner
-                  </span>
-                  <span className="font-bold text-emerald-600">
-                    Consulenza 0€
-                  </span>
+            {/* Right column: Full-bleed architectural photography */}
+            <div className="lg:col-span-6">
+              <div className="relative h-full min-h-[290px] w-full overflow-hidden rounded-xl border border-slate-200 bg-midnight sm:min-h-[380px] lg:min-h-[450px]">
+                <img
+                  src={EDITORIAL_IMAGES.hero}
+                  alt="Interno luminoso di una casa moderna in Lombardia acquistata con consulenza mutui ChiaveMutuo"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-midnight/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                  <p className="text-xs font-medium text-sky-200">
+                    {BRAND.name} · {BRAND.officeLocation}
+                  </p>
+                  <p className="mt-1 max-w-md font-display text-lg font-semibold leading-snug text-white sm:text-xl">
+                    Dall&apos;analisi di prefattibilità al rogito notarile, con
+                    un unico referente dedicato.
+                  </p>
                 </div>
               </div>
             </div>
-          </FadeIn>
+          </div>
+        </div>
+      </div>
+
+      {/* Full-width 4-column quantitative trust strip */}
+      <div className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            {HERO_METRICS.map((metric) => (
+              <div key={metric.label} className="py-6 sm:px-5 lg:py-7 first:lg:pl-0 last:lg:pr-0">
+                <p className="font-display text-2xl font-bold tracking-tight tabular-nums text-midnight">
+                  {metric.value}
+                </p>
+                <p className="mt-1 text-sm font-semibold text-midnight">
+                  {metric.label}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-muted">
+                  {metric.detail}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

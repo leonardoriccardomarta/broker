@@ -3,30 +3,44 @@ interface SectionHeadingProps {
   subtitle?: string;
   align?: "left" | "center";
   eyebrow?: string;
+  dark?: boolean;
   className?: string;
 }
 
 export function SectionHeading({
   title,
   subtitle,
-  align = "center",
+  align = "left",
   eyebrow,
+  dark = false,
   className = "",
 }: SectionHeadingProps) {
   const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
 
   return (
-    <div className={`max-w-3xl mb-12 md:mb-16 ${alignClass} ${className}`}>
+    <div className={`max-w-2xl ${alignClass} ${className}`}>
       {eyebrow && (
-        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
+        <p
+          className={`mb-2.5 text-sm font-medium ${
+            dark ? "text-sky-300" : "text-primary"
+          }`}
+        >
           {eyebrow}
         </p>
       )}
-      <h2 className="text-3xl font-semibold tracking-tight text-midnight md:text-5xl text-balance leading-tight">
+      <h2
+        className={`font-display text-2xl font-bold tracking-tight text-balance sm:text-3xl lg:text-4xl leading-[1.16] ${
+          dark ? "text-white" : "text-midnight"
+        }`}
+      >
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-5 text-lg text-black/60 leading-relaxed md:text-xl">
+        <p
+          className={`mt-4 text-base leading-relaxed sm:text-lg ${
+            dark ? "text-slate-300" : "text-muted"
+          }`}
+        >
           {subtitle}
         </p>
       )}

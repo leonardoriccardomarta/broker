@@ -1,71 +1,174 @@
-import { FAQS, SITE } from "@/lib/constants";
+import {
+  BRAND,
+  EDITORIAL_IMAGES,
+  FAQS,
+  LEGAL_ADVISORS,
+  PROCESS_STEPS,
+  SERVICES,
+  TEAM_MEMBERS,
+} from "@/lib/constants";
 import { getContactLinks } from "@/lib/contact";
 import { getSiteUrl } from "@/lib/site-url";
 
 export function getStructuredData() {
-  const siteUrl = getSiteUrl().toString();
+  const siteUrl = getSiteUrl();
+  const origin = siteUrl.origin;
+  const url = siteUrl.toString();
   const contact = getContactLinks();
-  const privacyEmail = process.env.PRIVACY_CONTACT_EMAIL?.trim();
+  const privacyEmail = process.env.PRIVACY_CONTACT_EMAIL?.trim() || BRAND.email;
+  const telephone = contact?.telHref.replace("tel:", "");
 
-  const person: Record<string, unknown> = {
-    "@type": "Person",
-    "@id": `${siteUrl}#person`,
-    name: SITE.name,
-    jobTitle: SITE.title,
-    url: siteUrl,
-    worksFor: { "@id": `${siteUrl}#business` },
-    knowsAbout: ["Mutui", "Consulenza creditizia", "Surroga mutuo"],
-    areaServed: ["Provincia di Bergamo", "Provincia di Milano", "Lombardia"],
+  const website = {
+    "@type": "WebSite",
+    "@id": `${origin}/#website`,
+    url: origin,
+    name: BRAND.name,
+    description: BRAND.description,
+    inLanguage: "it-IT",
+    publisher: { "@id": `${origin}/#business` },
   };
 
-  if (privacyEmail) {
-    person.email = privacyEmail;
-  }
+  const advisors = TEAM_MEMBERS.map((member) => {
+    const person: Record<string, unknown> = {
+      "@type": "Person",
+      "@id": `${origin}/#${member.id}`,
+      name: member.name,
+      jobTitle: member.role,
+      description: member.bio,
+      url: `${origin}/#consulenti`,
+      worksFor: { "@id": `${origin}/#business` },
+      knowsAbout: [
+        "Mutuo Prima Casa",
+        "Mutuo Giovani Under 36 CONSAP",
+        "Surroga Mutuo a Costo Zero",
+        "Consolidamento Debiti",
+        "Cessione del Quinto",
+        "Prefattibilità Reddituale",
+        "Mediazione Creditizia",
+      ],
+      areaServed: BRAND.territories.map((place) => ({
+        "@type": "City",
+        name: place,
+      })),
+    };
+
+    if (member.photo) {
+      person.image = `${origin}${member.photo}`;
+    }
+
+    if (telephone) {
+      person.telephone = telephone;
+    }
+
+    return person;
+  });
 
   const business: Record<string, unknown> = {
     "@type": "FinancialService",
-    "@id": `${siteUrl}#business`,
-    name: `${SITE.name} - Consulenza Mutui`,
+    "@id": `${origin}/#business`,
+    name: BRAND.name,
+    alternateName: `${BRAND.name} – ${BRAND.founders}`,
     description:
-      "Consulenza gratuita su mutui in Lombardia, provincia di Bergamo e Milano. Confronto tra oltre 25 banche convenzionate.",
-    url: siteUrl,
-    image: `${getSiteUrl().origin}/images/photos/hero-keys.jpg`,
+      "Consulenza indipendente sui mutui e sul credito per privati e famiglie a Inzago, Martesana, Milano, Bergamo e Lombardia. Prima consulenza gratuita con confronto tra oltre 25 banche.",
+    url,
+    email: privacyEmail,
+    priceRange: "Prima consulenza gratuita",
+    image: [
+      `${origin}${EDITORIAL_IMAGES.hero}`,
+      `${origin}${EDITORIAL_IMAGES.advisory}`,
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Inzago",
+      addressRegion: "MI",
+      postalCode: "20065",
+      addressCountry: "IT",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 45.5419,
+      longitude: 9.4833,
+    },
     areaServed: [
-      {
-        "@type": "AdministrativeArea",
-        name: "Lombardia",
-      },
-      {
+      { "@type": "AdministrativeArea", name: "Lombardia" },
+      { "@type": "AdministrativeArea", name: "Città Metropolitana di Milano" },
+      { "@type": "AdministrativeArea", name: "Provincia di Bergamo" },
+      ...BRAND.territories.map((name) => ({
         "@type": "City",
-        name: "Inzago",
-      },
+        name,
+      })),
+    ],
+    openingHoursSpecification: [
       {
-        "@type": "City",
-        name: "Milano",
-      },
-      {
-        "@type": "City",
-        name: "Bergamo",
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
       },
     ],
-    employee: { "@id": `${siteUrl}#person` },
-    provider: {
+    founder: advisors.map((a) => ({ "@id": a["@id"] })),
+    employee: advisors.map((a) => ({ "@id": a["@id"] })),
+    memberOf: {
       "@type": "Organization",
       name: "Euroansa S.p.A.",
-      description: SITE.legalLine,
+      description: `Società di mediazione creditizia iscritta all'Elenco OAM al n. M191. Collaboratori: ${LEGAL_ADVISORS.map((a) => a.name).join(" e ")}.`,
     },
-    serviceType: "Mediazione creditizia",
+    knowsAbout: [
+      "Mutuo prima casa",
+      "Mutuo 100% Fondo Garanzia CONSAP",
+      "Surroga mutuo a costo zero",
+      "Consolidamento debiti",
+      "Cessione del quinto stipendio e pensione",
+      "Mutuo per dipendenti a tempo determinato",
+      "Mutuo per lavoratori autonomi e partite IVA",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Servizi di Consulenza Mutui e Credito",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          name: "Prima consulenza mutui gratuita",
+          description:
+            "Primo colloquio di analisi reddituale e prefattibilità mutuo gratuito e senza impegno, in ufficio a Inzago o online.",
+          price: "0",
+          priceCurrency: "EUR",
+          availability: "https://schema.org/InStock",
+        },
+        ...SERVICES.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.description,
+            areaServed: "Lombardia",
+          },
+        })),
+      ],
+    },
   };
 
-  if (contact) {
-    const telephone = contact.telHref.replace("tel:", "");
-    person.telephone = telephone;
+  if (telephone) {
     business.telephone = telephone;
   }
 
+  const howTo = {
+    "@type": "HowTo",
+    "@id": `${origin}/#howto`,
+    name: "Come ottenere un mutuo casa a Inzago, Milano e Bergamo in 4 fasi",
+    description:
+      "Il percorso operativo di ChiaveMutuo dalla prima consulenza gratuita al confronto tra oltre 25 banche fino al rogito notarile.",
+    step: PROCESS_STEPS.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.title,
+      text: step.description,
+    })),
+  };
+
   const faqPage = {
     "@type": "FAQPage",
-    "@id": `${siteUrl}#faq`,
+    "@id": `${origin}/#faq`,
     mainEntity: FAQS.map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -76,8 +179,21 @@ export function getStructuredData() {
     })),
   };
 
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${origin}/#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: BRAND.name,
+        item: origin,
+      },
+    ],
+  };
+
   return {
     "@context": "https://schema.org",
-    "@graph": [person, business, faqPage],
+    "@graph": [website, business, ...advisors, howTo, faqPage, breadcrumb],
   };
 }

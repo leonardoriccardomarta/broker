@@ -1,209 +1,382 @@
+export const BRAND = {
+  name: "ChiaveMutuo",
+  tagline: "Consulenza Mutui e Credito",
+  fullTitle: "ChiaveMutuo – Consulenza Mutui Inzago, Milano e Bergamo",
+  description:
+    "Prima consulenza gratuita sui mutui con Filippo Carriero e Marco Gorla. Confrontiamo oltre 25 banche a Inzago, Martesana, Milano e Bergamo.",
+  founders: "Filippo Carriero e Marco Gorla",
+  areaLine: "Inzago, Martesana, province di Milano e Bergamo",
+  territories: [
+    "Inzago",
+    "Cassano d'Adda",
+    "Gorgonzola",
+    "Melzo",
+    "Pozzuolo Martesana",
+    "Cernusco sul Naviglio",
+    "Vaprio d'Adda",
+    "Treviglio",
+    "Caravaggio",
+    "Monza",
+    "Milano",
+    "Bergamo",
+  ],
+  email: "info@chiavemutuo.it",
+  officeLocation: "Inzago (MI) · Martesana",
+} as const;
+
 export const SITE = {
-  name: "Euroansa Ufficio di Inzago",
-  title: "Consulenza Mutui e Mediazione Creditizia",
+  name: BRAND.name,
+  title: BRAND.tagline,
   legalLine:
-    "Euroansa S.p.A. — Società di mediazione creditizia iscritta all'elenco OAM al n. M191.",
+    "Collaboratori di Euroansa S.p.A., società di mediazione creditizia iscritta all'Elenco OAM al n. M191.",
   subLegalLine:
-    "Filippo Carriero e Marco Gorla · Mediatori Creditizi (Euroansa S.p.A.) · Inzago (MI)",
-  areaLine: "Inzago, Martesana, provincia di Milano e Bergamo",
+    "Filippo Carriero e Marco Gorla · Consulenza Mutui e Credito · Inzago (MI)",
+  areaLine: BRAND.areaLine,
+} as const;
+
+export const LEGAL_ADVISORS = [
+  {
+    name: "Filippo Carriero",
+    role: "Collaboratore di mediazione creditizia",
+    company: "Euroansa S.p.A.",
+    oam: "Elenco OAM n. M191",
+    vatNumber: "da comunicare",
+  },
+  {
+    name: "Marco Gorla",
+    role: "Collaboratore di mediazione creditizia",
+    company: "Euroansa S.p.A.",
+    oam: "Elenco OAM n. M191",
+    vatNumber: "da comunicare",
+  },
+] as const;
+
+export const EDITORIAL_IMAGES = {
+  hero: "/images/editorial/hero-italian-home.jpg",
+  advisory: "/images/editorial/advisory-meeting-desk.jpg",
+  couple: "/images/editorial/couple-new-home.jpg",
+  planning: "/images/editorial/credit-planning-studio.jpg",
 } as const;
 
 export const SECTION_IDS = {
-  team: "team",
   servizi: "servizi",
-  situazioni: "situazioni",
-  comeFunziona: "come-lavoriamo",
+  metodo: "metodo",
+  team: "consulenti",
   recensioni: "recensioni",
-  faq: "faq",
   prenota: "prenota",
+  faq: "faq",
 } as const;
 
 export const BOOKING_HREF = `#${SECTION_IDS.prenota}`;
 export const PRIVACY_PATH = "/privacy" as const;
 
+export const NAV_LINKS = [
+  { label: "Soluzioni", href: `#${SECTION_IDS.servizi}` },
+  { label: "Metodo", href: `#${SECTION_IDS.metodo}` },
+  { label: "Consulenti", href: `#${SECTION_IDS.team}` },
+  { label: "Esperienze", href: `#${SECTION_IDS.recensioni}` },
+  { label: "FAQ", href: `#${SECTION_IDS.faq}` },
+] as const;
+
 export const HERO = {
-  eyebrow: "Euroansa S.p.A. · Ufficio di Inzago",
-  headline: "Consulenza Mutui a Inzago: troviamo il mutuo migliore tra oltre 25 banche",
+  kicker: "Inzago · Martesana · Milano e Bergamo",
+  headline: "Il mutuo giusto per la tua casa, confrontando oltre 25 banche",
   subheadline:
-    "Confronto gratuito e indipendente delle offerte bancarie, analisi di prefattibilità immediata e assistenza dedicata fino al rogito.",
-  badges: [
-    "Oltre 25 banche partner",
-    "Consulenza 100% Gratuita",
-    "Ufficio a Inzago (MI)",
-  ],
-  bookingCta: "Prenota Consulenza Gratuita",
+    "Siamo Filippo Carriero e Marco Gorla: analizziamo il tuo profilo reddituale, confrontiamo le offerte dei principali istituti bancari e ti accompagniamo fino al rogito. Prima consulenza gratuita e senza impegno.",
+  bookingCta: "Prenota la prima consulenza gratuita",
   whatsappCta: "Scrivici su WhatsApp",
+  callCta: "Chiamaci",
 } as const;
+
+export const HERO_METRICS = [
+  {
+    value: "25+",
+    label: "Istituti bancari confrontati",
+    detail: "Tasso fisso, variabile, misto e mutui green",
+  },
+  {
+    value: "24–48 h",
+    label: "Esito di prefattibilità",
+    detail: "Verifica della rata sostenibile prima della proposta",
+  },
+  {
+    value: "1ª Gratis",
+    label: "Prima consulenza gratuita",
+    detail: "Colloquio conoscitivo in ufficio o da remoto senza vincoli",
+  },
+  {
+    value: "Fino al 100%",
+    label: "Mutui Giovani e CONSAP",
+    detail: "Accesso alle garanzie statali per acquisto prima casa",
+  },
+] as const;
+
+export const EMPLOYMENT_TYPES = [
+  {
+    value: "dipendente_indeterminato",
+    label: "Dipendente a tempo indeterminato",
+  },
+  {
+    value: "dipendente_determinato",
+    label: "Dipendente a tempo determinato",
+  },
+  {
+    value: "autonomo",
+    label: "Autonomo / Libero professionista",
+  },
+  {
+    value: "pensionato",
+    label: "Pensionato",
+  },
+] as const;
+
+export type EmploymentType = (typeof EMPLOYMENT_TYPES)[number]["value"];
+
+export function getEmploymentTypeLabel(value: string): string {
+  return (
+    EMPLOYMENT_TYPES.find((item) => item.value === value)?.label ?? value
+  );
+}
 
 export const TEAM_MEMBERS = [
   {
     id: "filippo-carriero",
     name: "Filippo Carriero",
-    role: "Mediatore Creditizio",
-    company: "Euroansa S.p.A.",
+    role: "Consulente del Credito e Mutui",
+    territory: "Inzago, Martesana e provincia di Milano",
+    bio: "Specializzato in mutui acquisto prima casa, garanzie CONSAP Under 36 e analisi di prefattibilità per famiglie e giovani coppie.",
+    focus: ["Mutuo Prima Casa", "Garanzia CONSAP Under 36", "Prefattibilità"],
     photo: "/team/filippo-carriero.jpg",
     initials: "FC",
-    oamNumber: "OAM M191",
   },
   {
     id: "marco-gorla",
     name: "Marco Gorla",
-    role: "Mediatore Creditizio",
-    company: "Euroansa S.p.A.",
+    role: "Consulente del Credito e Mutui",
+    territory: "Inzago, Treviglio e provincia di Bergamo",
+    bio: "Affianca clienti privati, lavoratori autonomi e pensionati nella scelta del finanziamento più sostenibile, dalla surroga al consolidamento debiti.",
+    focus: ["Surroga e Rinegoziazione", "Autonomi e Partite IVA", "Consolidamento"],
     photo: null as string | null,
     initials: "MG",
-    oamNumber: "OAM M191",
   },
 ] as const;
 
 export const SERVICES = [
   {
     id: "prima-casa",
-    title: "Mutuo Acquisto & Prima Casa",
-    badge: "Acquisto Casa",
+    number: "01",
+    category: "Acquisto Immobile",
+    title: "Mutuo Prima Casa e Giovani Under 36",
     description:
-      "Analisi del tasso migliore (fisso, variabile, green) tra oltre 25 banche. Supporto dedicato per agevolazioni Under 36 e Fondo Garanzia CONSAP.",
+      "Confronto trasparente tra oltre 25 banche per individuare il miglior tasso fisso, variabile o green. Gestiamo l'accesso al Fondo di Garanzia Prima Casa CONSAP fino al 100% del valore dell'immobile.",
+    highlights: [
+      "Copertura fino al 100% con garanzia CONSAP",
+      "Analisi rata/reddito prima della proposta d'acquisto",
+      "Confronto diretto TAEG, perizia e polizze accessorie",
+    ],
+    featured: true,
+    image: EDITORIAL_IMAGES.couple,
+    imageAlt: "Giovane coppia sul terrazzo della nuova casa acquistata con mutuo",
   },
   {
     id: "surroga",
-    title: "Surroga a Costo Zero",
-    badge: "Abbattimento Rata",
+    number: "02",
+    category: "Risparmio sulla Rata",
+    title: "Surroga del Mutuo a Costo Zero",
     description:
-      "Trasferisci il tuo mutuo attuale a costo zero per abbassare la rata mensile o accorciare la durata residua del piano di ammortamento.",
+      "Trasferisci il mutuo in corso verso una banca con condizioni più favorevoli senza spese notarili, di perizia o di istruttoria. Riduci la rata mensile o accorcia la durata residua.",
+    highlights: [
+      "Zero costi notarili e di trasferimento per legge",
+      "Passaggio da tasso variabile a tasso fisso sicuro",
+    ],
+    featured: false,
+    image: null as string | null,
+    imageAlt: "",
   },
   {
     id: "consolidamento",
-    title: "Consolidamento Debiti & Liquidità",
-    badge: "Rata Unica Più Leggera",
+    number: "03",
+    category: "Riequilibrio Finanziario",
+    title: "Consolidamento Debiti e Liquidità",
     description:
-      "Unifica finanziamenti e rate in corso in un'unica rata più leggera e sostenibile, restituendo serenità e respiro al bilancio familiare.",
+      "Accorpa prestiti, finanziamenti auto e carte revolving in un'unica rata mensile più leggera e sostenibile, migliorando il margine disponibile per la tua famiglia.",
+    highlights: [
+      "Un'unica scadenza mensile a tasso chiaro",
+      "Possibilità di liquidità aggiuntiva per ristrutturazione",
+    ],
+    featured: false,
+    image: null as string | null,
+    imageAlt: "",
   },
   {
     id: "cessione",
-    title: "Prestiti Personali & Cessione del Quinto",
-    badge: "Dipendenti & Pensionati",
+    number: "04",
+    category: "Dipendenti e Pensionati",
+    title: "Prestiti Personali e Cessione del Quinto",
     description:
-      "Liquidità rapida per ogni progetto personale o familiare, dedicata a dipendenti (pubblici e privati) e pensionati a tasso fisso garantito.",
+      "Soluzioni a tasso fisso con trattenuta diretta su stipendio o pensione, pensate per dipendenti pubblici, statali, privati e pensionati INPS, con iter snello e assicurazione inclusa.",
+    highlights: [
+      "Rata fissa fino a un quinto dello stipendio o pensione",
+      "Valutabile anche con altri finanziamenti in corso",
+    ],
+    featured: false,
+    image: EDITORIAL_IMAGES.planning,
+    imageAlt: "Documentazione di pianificazione finanziaria e chiavi di casa su tavolo in pietra",
   },
 ] as const;
 
 export const PAIN_POINTS = [
   {
     id: "rifiuto",
-    title: "Rifiuto in banca",
+    number: "01",
+    title: "Hai già ricevuto un rifiuto da una banca",
     description:
-      "Una risposta negativa non preclude altre strade. Analizziamo i motivi e troviamo l'istituto compatibile con il tuo profilo reddituale.",
+      "Ogni istituto applica criteri diversi su rapporto rata/reddito, anzianità lavorativa, contratti a tempo determinato o redditi da autonomo. Analizziamo le cause dello stop e riposizioniamo la pratica sull'istituto adatto.",
   },
   {
     id: "tassi",
-    title: "Tassi e condizioni poco chiare",
+    number: "02",
+    title: "Fai fatica a confrontare TAEG, spese e vincoli",
     description:
-      "Orientarsi tra fisso, variabile, spese accessorie e promozioni è complesso. Confrontiamo oltre 25 banche per te con la massima trasparenza.",
+      "Un tasso nominale basso può nascondere costi accessori elevati o polizze rigide. Ti presentiamo un prospetto comparativo leggibile con il costo reale complessivo di ogni proposta.",
   },
   {
     id: "burocrazia",
-    title: "Burocrazia e tempi lunghi",
+    number: "03",
+    title: "Tempi stretti sul compromesso e burocrazia",
     description:
-      "Gestiamo l'intera documentazione, i rapporti con i periti e i contatti con la filiale fino al rogito notarile, evitandoti inutili attese.",
+      "Coordiniamo raccolta documenti, delibera reddituale, perizia tecnica e dialogo con l'agenzia immobiliare e il notaio, rispettando le scadenze del preliminare.",
   },
 ] as const;
 
 export const PROCESS_STEPS = [
   {
-    number: "1",
-    title: "Prenotazione online",
-    description: "Scegli giorno e ora direttamente nel calendario qui sotto, in meno di un minuto.",
+    number: "01",
+    title: "Prima consulenza gratuita",
+    duration: "30 minuti · Ufficio o online",
+    description:
+      "Ascoltiamo il tuo obiettivo, verifichiamo redditi, tipologia contrattuale, prezzo dell'immobile e importo richiesto.",
   },
   {
-    number: "2",
-    title: "Analisi di fattibilità",
-    description: "Consulenza gratuita per valutare la rata ideale e la capienza reddituale del nucleo.",
+    number: "02",
+    title: "Analisi di prefattibilità",
+    duration: "Entro 24–48 ore",
+    description:
+      "Calcoliamo la reale capacità di credito e individuiamo le banche coerenti con il tuo profilo prima che tu firmi una proposta.",
   },
   {
-    number: "3",
-    title: "Confronto offerte",
-    description: "Presentiamo le migliori soluzioni sul mercato selezionate tra oltre 25 banche convenzionate.",
+    number: "03",
+    title: "Confronto tra 25+ banche",
+    duration: "Prospetto trasparente",
+    description:
+      "Valuti fianco a fianco tassi, TAEG, spese di istruttoria, perizia e durata per scegliere la soluzione più vantaggiosa.",
   },
   {
-    number: "4",
-    title: "Delibera e rogito",
-    description: "Ti affianchiamo passo dopo passo fino alla delibera definitiva e alla firma dal notaio.",
+    number: "04",
+    title: "Istruttoria, delibera e rogito",
+    duration: "Assistenza fino alla firma",
+    description:
+      "Seguiamo la pratica in ogni passaggio con la banca, il perito e lo studio notarile fino all'erogazione del mutuo.",
   },
 ] as const;
 
 export const REVIEWS = [
   {
+    id: "inzago-prima-casa",
     initials: "M.R.",
     name: "Marco R.",
-    town: "Inzago",
-    text: "Avevamo una situazione particolare per il nostro primo mutuo. Ci hanno guidato con estrema chiarezza e abbiamo ottenuto la delibera in tempi rapidi.",
-    service: "Mutuo Prima Casa",
+    profile: "Dipendente a tempo indeterminato",
+    town: "Inzago (MI)",
+    service: "Mutuo Prima Casa 95%",
+    outcome: "Delibera ottenuta in 28 giorni",
+    text: "Avevamo bisogno di capire subito quanto poter spendere prima di fare una proposta. Nella prima consulenza gratuita Filippo ha chiarito ogni numero e ci ha seguiti fino al rogito senza intoppi.",
   },
   {
+    id: "cassano-surroga",
     initials: "A.B.",
     name: "Andrea B.",
-    town: "Cassano d'Adda",
-    text: "Grazie al confronto tra banche abbiamo abbassato la rata mensile di oltre 140€ con la surroga a costo zero. Servizio serio e impeccabile.",
-    service: "Surroga Mutuo",
+    profile: "Famiglia con mutuo variabile",
+    town: "Cassano d'Adda (MI)",
+    service: "Surroga a Tasso Fisso",
+    outcome: "-145 €/mese sulla rata",
+    text: "Con il rialzo dei tassi la nostra rata era diventata pesante. Marco ha confrontato diverse banche e organizzato la surroga a costo zero: oggi risparmiamo 145 euro al mese con tasso bloccato.",
   },
   {
+    id: "gorgonzola-under36",
     initials: "S.T.",
-    name: "Silvia T.",
-    town: "Gorgonzola",
-    text: "Consulenza chiara, zero perdite di tempo e risposte sempre puntuali anche su WhatsApp. Consigliatissimi per chi acquista casa in Martesana.",
-    service: "Mutuo Acquisto",
+    name: "Silvia e Luca T.",
+    profile: "Giovane coppia Under 36",
+    town: "Gorgonzola (MI)",
+    service: "Mutuo Giovani CONSAP",
+    outcome: "Finanziamento al 100%",
+    text: "La nostra filiale ci aveva detto che senza il 20% di anticipo non si poteva procedere. Grazie alla garanzia CONSAP hanno trovato la banca giusta e abbiamo comprato casa in Martesana.",
   },
   {
+    id: "treviglio-autonomo",
     initials: "P.M.",
     name: "Paolo M.",
-    town: "Treviglio",
-    text: "Consolidamento prestiti eseguito con precisione: adesso abbiamo una sola rata sostenibile al posto di tre finanziamenti separati.",
-    service: "Consolidamento Debiti",
-  },
-  {
-    initials: "E.C.",
-    name: "Elena C.",
-    town: "Milano",
-    text: "Hanno individuato l'istituto perfetto per le nostre agevolazioni under 36 con garanzia CONSAP. Assistenza preziosa fino al rogito.",
-    service: "Agevolazioni Under 36",
+    profile: "Lavoratore autonomo",
+    town: "Treviglio (BG)",
+    service: "Consolidamento + Acquisto",
+    outcome: "Unica rata sostenibile",
+    text: "Con partita IVA e due finanziamenti aperti temevo un rifiuto. Hanno analizzato i bilanci prima di presentare la pratica e costruito una soluzione approvata al primo invio.",
   },
 ] as const;
 
 export const FAQS = [
   {
     id: "gratuita",
-    question: "La prima consulenza di fattibilità è davvero gratuita e senza impegno?",
+    question: "La prima consulenza sui mutui è davvero gratuita e senza impegno?",
     answer:
-      "Sì, al 100%. Il primo colloquio conoscitivo e l'analisi di prefattibilità reddituale non comportano alcun costo né vincolo contrattuale. Serve a capire con certezza quanto la banca può concederti prima di fare proposte d'acquisto.",
+      "Sì. La prima consulenza con Filippo Carriero o Marco Gorla è completamente gratuita e non comporta alcun vincolo. Serve ad analizzare il tuo profilo lavorativo, il costo dell'immobile e l'importo desiderato per darti una valutazione chiara di fattibilità prima di prendere impegni.",
   },
   {
     id: "tempi-fattibilita",
-    question: "Quanto tempo occorre per sapere se il mutuo è fattibile?",
+    question: "In quanto tempo ricevo una risposta sulla fattibilità del mutuo?",
     answer:
-      "Grazie al nostro accesso diretto ai canali deliberanti di oltre 25 istituti bancari, siamo in grado di darti un riscontro di prefattibilità preliminare entro 24-48 ore dalla consegna dei documenti reddituali.",
+      "Una volta condivisi i dati essenziali (tipologia di contratto, reddito netto, eventuali finanziamenti in corso e valore dell'immobile), forniamo un primo riscontro di prefattibilità indicativo entro 24–48 ore lavorative.",
   },
   {
-    id: "perche-euroansa",
-    question: "Perché conviene rivolgersi a Euroansa invece che andare direttamente in filiale?",
+    id: "tempo-determinato-autonomi",
+    question: "Posso ottenere un mutuo con contratto a tempo determinato o da autonomo?",
     answer:
-      "Una singola banca può proporti esclusivamente i propri prodotti. Come Mediatori Creditizi indipendenti, confrontiamo simultaneamente oltre 25 istituti bancari convenzionati per trovare il tasso (fisso, variabile, green) e le condizioni più vantaggiose per il tuo profilo, azzerando le code e gestendo noi tutta la burocrazia fino al rogito.",
+      "Sì, a seconda della continuità lavorativa, del settore, dell'anzianità della partita IVA o della presenza di un co-intestatario/garante. Non tutte le banche valutano allo stesso modo questi profili: il nostro lavoro consiste proprio nell'individuare gli istituti con criteri compatibili con la tua situazione.",
   },
   {
     id: "under-36-consap",
-    question: "Posso ottenere un mutuo al 100% o con agevolazioni per giovani under 36?",
+    question: "È possibile accedere a un mutuo al 100% con Fondo Garanzia CONSAP?",
     answer:
-      "Certamente. Monitoriamo costantemente le misure del Fondo Garanzia Prima Casa (CONSAP) e le convenzioni dedicate ai giovani under 36 e lavoratori atipici, individuando gli istituti che offrono copertura fino al 100% del valore dell'immobile.",
+      "Sì. Per i richiedenti che rientrano nei requisiti del Fondo di Garanzia Prima Casa (CONSAP), come giovani under 36, giovani coppie o famiglie monogenitoriali con ISEE nei limiti previsti, selezioniamo gli istituti aderenti che finanziano oltre l'80% e fino al 100% del prezzo dell'immobile.",
+  },
+  {
+    id: "perche-consulente",
+    question: "Qual è il vantaggio di rivolgersi a ChiaveMutuo rispetto a una singola filiale bancaria?",
+    answer:
+      "Una singola banca può offrire solo i propri prodotti e applica un'unica politica di delibera. Con ChiaveMutuo confronti oltre 25 banche in un unico incontro, risparmi settimane di appuntamenti in filiale, confronti il TAEG reale e hai un referente dedicato che segue la pratica fino al rogito.",
+  },
+  {
+    id: "quanto-mutuo-chiedere",
+    question: "Quanto mutuo posso richiedere in base al mio stipendio o reddito?",
+    answer:
+      "In linea generale le banche considerano sostenibile una rata mensile compresa tra il 30% e il 35% del reddito netto mensile del nucleo familiare, al netto di eventuali altri prestiti in corso e garantendo una quota di sussistenza minima. Durante la prima consulenza gratuita simuliamo l'importo massimo ottenibile in modo preciso.",
   },
   {
     id: "rifiuto-banca",
-    question: "Cosa succede se ho già ricevuto un rifiuto da una banca?",
+    question: "Cosa fare se una banca ha già rifiutato la mia richiesta di mutuo?",
     answer:
-      "Una bocciatura non preclude l'accesso al credito. Ogni istituto adotta parametri di calcolo della capacità reddituale differenti (rapporto rata/reddito, tipologia contrattuale). Analizziamo le motivazioni del rifiuto e riposizioniamo la pratica sulla banca idonea ai tuoi requisiti.",
+      "Un rifiuto presso un istituto non significa automaticamente che il mutuo non sia ottenibile altrove. Verifichiamo l'eventuale segnalazione in CRIF/banche dati, analizziamo il motivo della bocciatura e valutiamo come strutturare la richiesta verso una banca con parametri più coerenti.",
+  },
+  {
+    id: "zone-servite",
+    question: "In quali zone operate per la consulenza mutui in presenza e online?",
+    answer:
+      "Riceviamo su appuntamento a Inzago e seguiamo clienti in tutta la Martesana (Cassano d'Adda, Gorgonzola, Melzo, Cernusco sul Naviglio, Vaprio d'Adda), nella provincia di Milano, nella provincia di Bergamo (Treviglio, Caravaggio e dintorni) e in tutta la Lombardia, anche tramite videoconsulenza.",
   },
 ] as const;
 
 export const FINAL_CTA = {
-  headline: "Prenota la tua consulenza mutui gratuita",
+  kicker: "Prenotazione online",
+  headline: "Prenota la tua prima consulenza gratuita",
   subheadline:
-    "Scegli giorno e orario nel calendario per un incontro di persona nel nostro ufficio a Inzago o per una prima consulenza telefonica senza impegno.",
+    "Scegli giorno e orario disponibili nel calendario, inserisci i dettagli indicativi del tuo immobile e della tua situazione lavorativa: ti ricontattiamo con un'analisi preparata sul tuo caso.",
 } as const;

@@ -1,48 +1,100 @@
 import Link from "next/link";
-import Image from "next/image";
-import { PRIVACY_PATH, SITE } from "@/lib/constants";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { SectionContainer } from "@/components/ui/SectionContainer";
+import {
+  BOOKING_HREF,
+  BRAND,
+  LEGAL_ADVISORS,
+  NAV_LINKS,
+  PRIVACY_PATH,
+} from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-900 text-white pb-28 md:pb-8">
-      <SectionContainer className="py-10">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-8 border-b border-slate-800">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <Image
-              src="/logo-euroansa-inzago.png"
-              alt="Euroansa Ufficio di Inzago"
-              width={36}
-              height={36}
-              className="h-9 w-auto rounded-md object-contain"
-            />
-            <div>
-              <p className="text-base font-bold text-white tracking-tight">Euroansa</p>
-              <p className="text-[11px] uppercase tracking-wider text-sky-400 font-semibold">Ufficio di Inzago</p>
-            </div>
-          </Link>
-
-          <div className="text-xs text-slate-400">
-            <p>
-              <strong className="text-slate-200">Filippo Carriero</strong> &amp; <strong className="text-slate-200">Marco Gorla</strong>
+    <footer className="border-t border-slate-800 bg-midnight text-slate-300 pb-20 md:pb-10">
+      <SectionContainer className="py-12 md:py-14">
+        {/* Top Row: Personal Brand Wordmark + Quiet Navigation */}
+        <div className="flex flex-col gap-6 border-b border-slate-800 pb-8 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-1.5">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 whitespace-nowrap"
+            >
+              <BrandMark light className="h-7 w-7" />
+              <span className="font-display text-lg font-bold tracking-tight text-white">
+                {BRAND.name}
+              </span>
+            </Link>
+            <p className="text-xs text-slate-400">
+              {BRAND.tagline} · {BRAND.areaLine}
             </p>
-            <p className="text-[11px] text-slate-500">Mediatori Creditizi · Inzago (MI)</p>
           </div>
-        </div>
 
-        {/* Mandatory OAM Disclaimer */}
-        <div className="mt-6 text-xs text-slate-400 leading-relaxed space-y-2">
-          <p className="font-medium text-slate-300">
-            {SITE.legalLine}
-          </p>
-          <p className="text-[11px] text-slate-500 max-w-4xl">
-            Filippo Carriero e Marco Gorla svolgono l&apos;attività di mediazione creditizia per conto di Euroansa S.p.A., società iscritta all&apos;elenco OAM al n. M191 e soggetta alla vigilanza dell&apos;Organismo degli Agenti e Mediatori. Messaggio pubblicitario con finalità promozionale. Prima della conclusione del contratto, prendere visione delle Informazioni Generali sul Credito Immobiliare e dei Fogli Informativi disponibili presso gli istituti eroganti.
-          </p>
-          <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-slate-800/80 text-[11px] text-slate-500">
-            <p>© {new Date().getFullYear()} Euroansa · Ufficio di Inzago. Tutti i diritti riservati.</p>
+          <nav
+            aria-label="Link footer"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300"
+          >
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href={BOOKING_HREF}
+              className="transition-colors hover:text-white"
+            >
+              Prima consulenza gratuita
+            </a>
             <Link
               href={PRIVACY_PATH}
-              className="text-slate-400 hover:text-white underline underline-offset-2 transition-colors"
+              className="transition-colors hover:text-white"
+            >
+              Informativa Privacy
+            </Link>
+          </nav>
+        </div>
+
+        {/* Mandatory Regulatory Disclosure ONLY at the bottom for Filippo Carriero & Marco Gorla */}
+        <div className="mt-8 space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {LEGAL_ADVISORS.map((advisor) => (
+              <div
+                key={advisor.name}
+                className="rounded-lg border border-slate-800 bg-navy/60 px-4 py-3.5 text-xs leading-relaxed text-slate-300"
+              >
+                <p className="font-semibold text-white">{advisor.name}</p>
+                <p className="mt-1 text-slate-400">
+                  {advisor.role} per conto di {advisor.company}, società di
+                  mediazione creditizia iscritta all&apos;{advisor.oam}.
+                </p>
+                <p className="mt-1 tabular-nums text-slate-400">
+                  P.IVA: {advisor.vatNumber}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="max-w-5xl text-[11px] leading-relaxed text-slate-400">
+            Messaggio pubblicitario con finalità promozionale. Prima della
+            conclusione del contratto prendere visione delle Informazioni
+            Generali sul Credito Immobiliare e dei Fogli Informativi disponibili
+            presso gli istituti di credito eroganti. La concessione del
+            finanziamento è subordinata all&apos;approvazione dell&apos;istituto
+            erogante.
+          </p>
+
+          <div className="flex flex-col gap-2 border-t border-slate-800 pt-5 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {new Date().getFullYear()} {BRAND.name} · {BRAND.founders}.
+              Tutti i diritti riservati.
+            </p>
+            <Link
+              href={PRIVACY_PATH}
+              className="underline underline-offset-2 transition-colors hover:text-white"
             >
               Informativa Privacy
             </Link>

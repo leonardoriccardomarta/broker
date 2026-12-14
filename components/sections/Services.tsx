@@ -1,63 +1,198 @@
-import { Home, RefreshCw, Layers, Banknote, ArrowRight } from "lucide-react";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { ArrowRight, Check } from "lucide-react";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { BOOKING_HREF, SECTION_IDS, SERVICES } from "@/lib/constants";
-
-const ICONS = [Home, RefreshCw, Layers, Banknote];
+import { BOOKING_HREF, SERVICES } from "@/lib/constants";
 
 export function Services() {
+  const [primaCasa, surroga, consolidamento, cessione] = SERVICES;
+
   return (
-    <section id={SECTION_IDS.servizi} className="py-16 md:py-24 bg-white border-b border-slate-200/80">
+    <section
+      id="servizi"
+      className="border-b border-slate-200 bg-white py-16 md:py-24"
+    >
       <SectionContainer>
-        <FadeIn>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="Cosa Facciamo"
-            title="I Nostri Servizi di Credito"
-            subtitle="Confrontiamo per te le migliori condizioni di mercato tra oltre 25 banche convenzionate."
+            eyebrow="Soluzioni di credito"
+            title="Mutui e finanziamenti su misura per ogni progetto"
+            subtitle="Confrontiamo oltre 25 banche partner per costruire una proposta trasparente e sostenibile nel tempo."
           />
-        </FadeIn>
+          <a
+            href={BOOKING_HREF}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary whitespace-nowrap transition-colors hover:text-midnight"
+          >
+            <span>Richiedi la prima consulenza gratuita</span>
+            <ArrowRight className="h-4 w-4 shrink-0" />
+          </a>
+        </div>
 
-        {/* Essential 4-Card Grid */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((service, index) => {
-            const Icon = ICONS[index] ?? Home;
+        {/* Asymmetric Bento Grid with Photography */}
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* 01. Featured Wide Card: Mutuo Prima Casa + Couple Editorial Photo */}
+          <article className="grid overflow-hidden rounded-xl border border-slate-200 bg-surface-light lg:col-span-8 lg:grid-cols-12">
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+              <div>
+                <div className="flex items-center gap-2 text-xs text-muted">
+                  <span className="font-semibold tabular-nums text-primary">
+                    {primaCasa.number}.
+                  </span>
+                  <span>{primaCasa.category}</span>
+                </div>
+                <h3 className="mt-3 font-display text-xl font-bold text-midnight sm:text-2xl">
+                  {primaCasa.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  {primaCasa.description}
+                </p>
+                <ul className="mt-5 space-y-2 border-t border-slate-200 pt-5 text-sm text-midnight">
+                  {primaCasa.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-6 pt-2">
+                <a
+                  href={BOOKING_HREF}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-midnight"
+                >
+                  <span>Verifica la fattibilità del mutuo</span>
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
 
-            return (
-              <FadeIn key={service.id} delay={index * 60}>
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/60 p-6 shadow-soft transition-all duration-200 hover:bg-white hover:border-primary/40 hover:shadow-card">
-                  <div>
-                    <div className="flex items-center justify-between pb-4 border-b border-slate-200/60">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 rounded-md bg-white px-2 py-0.5 border border-slate-200">
-                        {service.badge}
-                      </span>
-                    </div>
+            <div className="relative min-h-[240px] bg-slate-200 lg:col-span-5 lg:min-h-full">
+              {primaCasa.image && (
+                <img
+                  src={primaCasa.image}
+                  alt={primaCasa.imageAlt}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              )}
+            </div>
+          </article>
 
-                    <h3 className="mt-4 text-base font-bold text-midnight leading-snug">
-                      {service.title}
-                    </h3>
+          {/* 02. Surroga Card */}
+          <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-4">
+            <div>
+              <div className="flex items-center gap-2 text-xs text-muted">
+                <span className="font-semibold tabular-nums text-primary">
+                  {surroga.number}.
+                </span>
+                <span>{surroga.category}</span>
+              </div>
+              <h3 className="mt-3 font-display text-xl font-bold text-midnight">
+                {surroga.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {surroga.description}
+              </p>
+              <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-sm text-midnight">
+                {surroga.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-6 pt-2">
+              <a
+                href={BOOKING_HREF}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-midnight"
+              >
+                <span>Simula il risparmio sulla rata</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </article>
 
-                    <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
+          {/* 03. Consolidamento Card */}
+          <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-5">
+            <div>
+              <div className="flex items-center gap-2 text-xs text-muted">
+                <span className="font-semibold tabular-nums text-primary">
+                  {consolidamento.number}.
+                </span>
+                <span>{consolidamento.category}</span>
+              </div>
+              <h3 className="mt-3 font-display text-xl font-bold text-midnight">
+                {consolidamento.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {consolidamento.description}
+              </p>
+              <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-sm text-midnight">
+                {consolidamento.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-6 pt-2">
+              <a
+                href={BOOKING_HREF}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-midnight"
+              >
+                <span>Analizza le tue rate attuali</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </article>
 
-                  <div className="mt-6 pt-3 border-t border-slate-200/60">
-                    <a
-                      href={BOOKING_HREF}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-midnight transition-colors"
-                    >
-                      <span>Verifica fattibilità</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </a>
-                  </div>
-                </article>
-              </FadeIn>
-            );
-          })}
+          {/* 04. Prestiti & Cessione del Quinto Wide Card with Studio Photography */}
+          <article className="grid overflow-hidden rounded-xl border border-slate-200 bg-surface-light lg:col-span-7 lg:grid-cols-12">
+            <div className="relative min-h-[220px] bg-slate-200 lg:col-span-5 lg:min-h-full">
+              {cessione.image && (
+                <img
+                  src={cessione.image}
+                  alt={cessione.imageAlt}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              )}
+            </div>
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+              <div>
+                <div className="flex items-center gap-2 text-xs text-muted">
+                  <span className="font-semibold tabular-nums text-primary">
+                    {cessione.number}.
+                  </span>
+                  <span>{cessione.category}</span>
+                </div>
+                <h3 className="mt-3 font-display text-xl font-bold text-midnight">
+                  {cessione.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {cessione.description}
+                </p>
+                <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-sm text-midnight">
+                  {cessione.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-6 pt-2">
+                <a
+                  href={BOOKING_HREF}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-midnight"
+                >
+                  <span>Valuta la tua quota cedibile</span>
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </SectionContainer>
     </section>

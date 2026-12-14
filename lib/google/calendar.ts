@@ -1,5 +1,5 @@
 import { addDays } from "date-fns";
-import { fromZonedTime } from "date-fns-tz";
+import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
 import { bookingConfig } from "@/lib/booking/config";
 import {
   generateSlotsForDate,
@@ -12,6 +12,17 @@ import {
   getMultiCalendarBusyBlocks,
 } from "@/lib/google/busy-times";
 import { getAuthorizedCalendarClient } from "@/lib/google/auth";
+import { BRAND, getEmploymentTypeLabel } from "@/lib/constants";
+
+export class BookingValidationError extends Error {
+  status: number;
+
+  constructor(message: string, status = 400) {
+    super(message);
+    this.name = "BookingValidationError";
+    this.status = status;
+  }
+}
 
 export async function getAvailableSlots(date: string): Promise<TimeSlot[]> {
   if (!isValidBookingDate(date)) return [];
@@ -21,7 +32,6 @@ export async function getAvailableSlots(date: string): Promise<TimeSlot[]> {
 
   const calendarIds = getAggregatedCalendarIds();
   if (calendarIds.length === 0) {
-    // If no calendars are configured, return default available slots
     return slots;
   }
 
@@ -34,7 +44,6 @@ export async function getAvailableSlots(date: string): Promise<TimeSlot[]> {
     1,
   ).toISOString();
 
-  // Query all 3 calendars (Euroansa Inzago, Filippo, Marco) simultaneously
   const busyBlocks = await getMultiCalendarBusyBlocks(
     calendar,
     calendarIds,
@@ -42,7 +51,6 @@ export async function getAvailableSlots(date: string): Promise<TimeSlot[]> {
     timeMax,
   );
 
-  // If a slot is occupied in ANY of the calendars, mark it unavailable
   return slots.filter((slot) => {
     const slotStart = new Date(slot.start);
     const slotEnd = new Date(slot.end);
@@ -63,29 +71,61 @@ export type BookingPayload = {
   name: string;
   email: string;
   phone: string;
+  employmentType?: string;
+  propertyPrice?: number;
+  mortgageAmount?: number;
   note?: string;
 };
+
+function formatEuro(amount: number): string {
+  return new Intl.NumberFormat("it-IT", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
 
 export async function createBooking(
   payload: BookingPayload,
 ): Promise<{ eventId: string; htmlLink?: string | null }> {
-  const { start, name, email, phone, note } = payload;
+  const {
+    start,
+    name,
+    email,
+    phone,
+    employmentType,
+    propertyPrice,
+    mortgageAmount,
+    note,
+  } = payload;
+
   const startDate = new Date(start);
 
   if (Number.isNaN(startDate.getTime())) {
-    throw new Error("Orario non valido");
+    throw new BookingValidationError("Orario selezionato non valido.", 400);
   }
 
-  const dateKey = startDate.toISOString().slice(0, 10);
+  const dateKey = formatInTimeZone(
+    startDate,
+    bookingConfig.timezone,
+    "yyyy-MM-dd",
+  );
+
   if (!isValidBookingDate(dateKey)) {
-    throw new Error("Data non disponibile");
+    throw new BookingValidationError(
+      "La data selezionata non è più disponibile.",
+      400,
+    );
   }
 
   const available = await getAvailableSlots(dateKey);
   const stillFree = available.some((slot) => slot.start === start);
 
   if (!stillFree) {
-    throw new Error("Questa fascia non è più disponibile. Scegline un'altra.");
+    throw new BookingValidationError(
+      "Questa fascia oraria non è più disponibile. Scegline un'altra.",
+      409,
+    );
   }
 
   const endDate = new Date(
@@ -101,37 +141,44 @@ export async function createBooking(
     throw new Error("GOOGLE_CALENDAR_ID mancante per la registrazione.");
   }
 
-  const description = [
+  const ltvPercent =
+    propertyPrice && propertyPrice > 0 && mortgageAmount && mortgageAmount > 0
+      ? Math.round((mortgageAmount / propertyPrice) * 100)
+      : null;
+
+  const descriptionLines = [
     `Cliente: ${name}`,
     `Telefono: ${phone}`,
     `Email: ${email}`,
-    note ? `Note: ${note}` : null,
+    employmentType
+      ? `Situazione lavorativa: ${getEmploymentTypeLabel(employmentType)}`
+      : null,
+    propertyPrice && propertyPrice > 0
+      ? `Costo casa stimato: ${formatEuro(propertyPrice)}`
+      : null,
+    mortgageAmount && mortgageAmount > 0
+      ? `Importo mutuo richiesto: ${formatEuro(mortgageAmount)}`
+      : null,
+    ltvPercent !== null ? `LTV indicativo: ${ltvPercent}%` : null,
+    note ? `Note cliente: ${note}` : null,
     "",
-    "Prenotazione consulenza mutui dal sito web (Ufficio Euroansa di Inzago).",
-  ]
-    .filter(Boolean)
-    .join("\n");
+    `Prenotazione prima consulenza gratuita dal sito ${BRAND.name} (${BRAND.founders}).`,
+  ].filter((line): line is string => line !== null);
 
-  const attendees: { email: string; displayName?: string }[] = [];
-  if (email?.includes("@")) {
-    attendees.push({ email, displayName: name });
-  }
+  const summarySuffix =
+    mortgageAmount && mortgageAmount > 0
+      ? ` (${formatEuro(mortgageAmount)})`
+      : "";
 
-  // Invite both advisors if their calendar ID is an email address
-  const filippoId = process.env.GOOGLE_CALENDAR_ID_FILIPPO?.trim();
-  const marcoId = process.env.GOOGLE_CALENDAR_ID_MARCO?.trim();
-  if (filippoId && filippoId.includes("@") && filippoId !== primaryCalendarId) {
-    attendees.push({ email: filippoId, displayName: "Filippo Carriero" });
-  }
-  if (marcoId && marcoId.includes("@") && marcoId !== primaryCalendarId) {
-    attendees.push({ email: marcoId, displayName: "Marco Gorla" });
-  }
-
+  // NOTE: Do NOT pass `attendees` when authenticating via a Google Service Account.
+  // Without Google Workspace Domain-Wide Delegation, passing `attendees` causes
+  // Google Calendar API to reject the request with 403 `forbiddenForServiceAccounts`
+  // even when the calendar is properly shared with edit permissions.
   const event = await calendar.events.insert({
     calendarId: primaryCalendarId,
     requestBody: {
-      summary: `Consulenza Mutuo: ${name}`,
-      description,
+      summary: `Prima Consulenza Mutuo: ${name}${summarySuffix}`,
+      description: descriptionLines.join("\n"),
       start: {
         dateTime: startDate.toISOString(),
         timeZone: bookingConfig.timezone,
@@ -140,12 +187,10 @@ export async function createBooking(
         dateTime: endDate.toISOString(),
         timeZone: bookingConfig.timezone,
       },
-      attendees: attendees.length > 0 ? attendees : undefined,
       reminders: {
         useDefault: true,
       },
     },
-    sendUpdates: "none",
   });
 
   return {

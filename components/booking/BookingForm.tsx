@@ -5,6 +5,7 @@ import { addDays, format, parseISO } from "date-fns";
 import { it } from "date-fns/locale";
 import {
   AlertCircle,
+  Calendar as CalendarIcon,
   CheckCircle2,
   Clock,
   Loader2,
@@ -36,10 +37,15 @@ type BookingUiConfig = {
   workingDays: number[];
 };
 
-function buildDateOptions(
-  config: BookingUiConfig,
-): { value: string; label: string }[] {
-  const options: { value: string; label: string }[] = [];
+type DateOption = {
+  value: string;
+  weekday: string;
+  dayNum: string;
+  monthShort: string;
+};
+
+function buildDateOptions(config: BookingUiConfig): DateOption[] {
+  const options: DateOption[] = [];
   const today = new Date();
 
   for (let i = 0; i < config.daysAhead; i++) {
@@ -47,10 +53,11 @@ function buildDateOptions(
     const day = date.getDay();
     if (!config.workingDays.includes(day)) continue;
 
-    const value = format(date, "yyyy-MM-dd");
     options.push({
-      value,
-      label: format(date, "EEE d MMM", { locale: it }),
+      value: format(date, "yyyy-MM-dd"),
+      weekday: format(date, "EEE", { locale: it }).replace(".", ""),
+      dayNum: format(date, "d", { locale: it }),
+      monthShort: format(date, "MMM", { locale: it }).replace(".", ""),
     });
   }
 
@@ -74,6 +81,7 @@ export function BookingForm() {
   const [step, setStep] = useState<Step>("datetime");
   const [date, setDate] = useState<string | null>(null);
   const selectedDate = date ?? dateOptions[0]?.value ?? "";
+  const [showMobileMonthPicker, setShowMobileMonthPicker] = useState(false);
   const [slots, setSlots] = useState<Slot[]>([]);
   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
   const [loadingSlots, setLoadingSlots] = useState(false);
@@ -202,11 +210,11 @@ export function BookingForm() {
     );
 
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6 text-left shadow-card sm:p-8 md:p-10">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 text-left shadow-card sm:p-8 md:p-10">
         <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-success-light text-accent">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="mt-5 font-display text-xl font-bold text-midnight sm:text-2xl">
+        <h3 className="mt-4 font-display text-xl font-bold text-midnight sm:mt-5 sm:text-2xl">
           Prima consulenza prenotata
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
@@ -216,7 +224,7 @@ export function BookingForm() {
           dell&apos;appuntamento per confermare modalità e dettagli.
         </p>
 
-        <dl className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-200 pt-5 text-sm sm:grid-cols-2">
+        <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-slate-200 pt-4 text-sm sm:mt-6 sm:grid-cols-2 sm:pt-5">
           <div>
             <dt className="text-xs text-muted">Situazione lavorativa</dt>
             <dd className="mt-0.5 font-semibold text-midnight">
@@ -232,7 +240,7 @@ export function BookingForm() {
           </div>
         </dl>
 
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <Button
             type="button"
             variant="secondary"
@@ -252,60 +260,129 @@ export function BookingForm() {
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-card sm:p-7 md:p-8">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 sm:mb-6 sm:pb-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3.5 sm:mb-6 sm:pb-5">
         <div>
-          <h3 className="font-display text-lg font-bold text-midnight sm:text-xl">
+          <h3 className="font-display text-base font-bold text-midnight sm:text-xl">
             Prenota la prima consulenza gratuita
           </h3>
-          <p className="mt-1 text-xs text-muted sm:text-sm">
+          <p className="mt-0.5 text-xs text-muted sm:mt-1 sm:text-sm">
             Durata {uiConfig.slotDurationMinutes} min · In ufficio a Inzago o
             telefonica
           </p>
         </div>
         <span className="text-xs font-semibold tabular-nums text-primary">
-          {step === "datetime"
-            ? "Fase 1 di 2 · Data e ora"
-            : "Fase 2 di 2 · Dati pratica"}
+          {step === "datetime" ? "1/2 · Data e ora" : "2/2 · Dati pratica"}
         </span>
       </div>
 
       {step === "datetime" && (
-        <div className="space-y-5 sm:space-y-6">
-          <div className="grid items-start gap-5 sm:gap-6 md:grid-cols-2">
+        <div className="space-y-4 sm:space-y-6">
+          <div className="grid items-start gap-4 sm:gap-6 md:grid-cols-2">
+            {/* 1. Date picker: horizontal swipe date strip on mobile, full MiniCalendar on md+ */}
             <div>
-              <p className="mb-2.5 text-sm font-semibold text-midnight">
-                1. Scegli il giorno
-              </p>
-              <MiniCalendar
-                selectedDate={selectedDate}
-                onSelect={setDate}
-                workingDays={uiConfig.workingDays}
-                daysAhead={uiConfig.daysAhead}
-              />
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-midnight">
+                  1. Scegli il giorno
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowMobileMonthPicker((prev) => !prev)}
+                  className="inline-flex min-h-[32px] items-center gap-1 text-xs font-semibold text-primary md:hidden"
+                >
+                  <CalendarIcon className="h-3.5 w-3.5" />
+                  <span>
+                    {showMobileMonthPicker ? "Vista rapida" : "Calendario"}
+                  </span>
+                </button>
+              </div>
+
+              {/* Mobile Horizontal Date Scroller (< md) */}
+              <div className="md:hidden">
+                {!showMobileMonthPicker ? (
+                  <div className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-2 overflow-x-auto px-1 pb-1">
+                    {dateOptions.map((opt) => {
+                      const active = selectedDate === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => setDate(opt.value)}
+                          className={`flex min-h-[66px] min-w-[60px] shrink-0 snap-start flex-col items-center justify-center rounded-xl border px-2.5 py-2 transition-all active:scale-[0.97] ${
+                            active
+                              ? "border-primary bg-primary text-white shadow-soft"
+                              : "border-slate-200 bg-surface-light text-midnight hover:border-primary/40"
+                          }`}
+                        >
+                          <span
+                            className={`text-[10px] font-medium uppercase tracking-wide ${
+                              active ? "text-sky-100" : "text-muted"
+                            }`}
+                          >
+                            {opt.weekday}
+                          </span>
+                          <span className="mt-0.5 font-display text-base font-bold tabular-nums leading-none">
+                            {opt.dayNum}
+                          </span>
+                          <span
+                            className={`mt-0.5 text-[10px] capitalize ${
+                              active ? "text-sky-100" : "text-muted"
+                            }`}
+                          >
+                            {opt.monthShort}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <MiniCalendar
+                    selectedDate={selectedDate}
+                    onSelect={(next) => {
+                      setDate(next);
+                      setShowMobileMonthPicker(false);
+                    }}
+                    workingDays={uiConfig.workingDays}
+                    daysAhead={uiConfig.daysAhead}
+                  />
+                )}
+              </div>
+
+              {/* Desktop Full Month Calendar (md+) */}
+              <div className="hidden md:block">
+                <MiniCalendar
+                  selectedDate={selectedDate}
+                  onSelect={setDate}
+                  workingDays={uiConfig.workingDays}
+                  daysAhead={uiConfig.daysAhead}
+                />
+              </div>
             </div>
 
+            {/* 2. Time Slots: compact 3-column grid on mobile, 2-column grid on md+ */}
             <div>
-              <p className="mb-1 text-sm font-semibold text-midnight">
-                2. Scegli la fascia oraria
-              </p>
-              {selectedDateLabel && (
-                <p className="mb-2.5 text-xs font-medium capitalize text-muted">
-                  {selectedDateLabel}
+              <div className="mb-2 flex items-baseline justify-between gap-2">
+                <p className="text-sm font-semibold text-midnight">
+                  2. Scegli l&apos;orario
                 </p>
-              )}
+                {selectedDateLabel && (
+                  <p className="text-xs font-medium capitalize text-muted">
+                    {selectedDateLabel}
+                  </p>
+                )}
+              </div>
 
               {loadingSlots ? (
-                <div className="flex min-h-[180px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-surface-light text-sm text-muted sm:min-h-[250px]">
+                <div className="flex min-h-[120px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-surface-light text-sm text-muted md:min-h-[250px]">
                   <Loader2 className="h-4 w-4 animate-spin text-primary" />
                   <span>Caricamento orari...</span>
                 </div>
               ) : slots.length === 0 ? (
-                <div className="flex min-h-[180px] items-center justify-center rounded-xl border border-slate-200 bg-surface-light px-4 text-center text-sm text-muted sm:min-h-[250px]">
+                <div className="flex min-h-[120px] items-center justify-center rounded-xl border border-slate-200 bg-surface-light px-4 text-center text-sm text-muted md:min-h-[250px]">
                   Nessuna fascia disponibile per questo giorno. Seleziona
                   un&apos;altra data.
                 </div>
               ) : (
-                <div className="grid max-h-[240px] grid-cols-2 gap-2 overflow-y-auto overscroll-contain pr-1 sm:max-h-[270px]">
+                <div className="grid max-h-[200px] grid-cols-3 gap-2 overflow-y-auto overscroll-contain pr-0.5 sm:grid-cols-4 md:max-h-[270px] md:grid-cols-2 md:pr-1">
                   {slots.map((slot) => {
                     const active = selectedSlot?.start === slot.start;
                     return (
@@ -313,14 +390,14 @@ export function BookingForm() {
                         key={slot.start}
                         type="button"
                         onClick={() => setSelectedSlot(slot)}
-                        className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold tabular-nums transition-colors active:scale-[0.98] ${
+                        className={`flex min-h-[42px] items-center justify-center gap-1 rounded-lg border px-2 py-2 text-xs font-semibold tabular-nums transition-colors active:scale-[0.98] md:min-h-[44px] md:gap-1.5 md:px-3 ${
                           active
                             ? "border-primary bg-primary text-white"
                             : "border-slate-200 bg-white text-midnight hover:border-primary/50 hover:bg-surface-light"
                         }`}
                       >
                         <Clock
-                          className={`h-3.5 w-3.5 ${
+                          className={`hidden h-3.5 w-3.5 md:block ${
                             active ? "text-white" : "text-primary"
                           }`}
                         />
@@ -347,7 +424,7 @@ export function BookingForm() {
             type="button"
             variant="primary"
             size="lg"
-            className="min-h-[48px] w-full"
+            className="min-h-[46px] w-full sm:min-h-[48px]"
             disabled={!selectedSlot}
             onClick={() => {
               setError(null);
@@ -360,8 +437,8 @@ export function BookingForm() {
       )}
 
       {step === "details" && selectedSlot && (
-        <form onSubmit={handleSubmit} className="space-y-5 text-left">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-surface-light px-4 py-3 text-sm">
+        <form onSubmit={handleSubmit} className="space-y-4 text-left sm:space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-surface-light px-3.5 py-2.5 text-sm sm:px-4 sm:py-3">
             <span className="font-semibold capitalize text-midnight">
               {format(parseISO(selectedSlot.start), "EEEE d MMMM 'alle' HH:mm", {
                 locale: it,
@@ -379,12 +456,12 @@ export function BookingForm() {
             </button>
           </div>
 
-          {/* Situazione lavorativa */}
+          {/* Situazione lavorativa: compact 2-col grid even on mobile */}
           <fieldset>
             <legend className="mb-2 block text-sm font-semibold text-midnight">
               Situazione lavorativa *
             </legend>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-2">
               {EMPLOYMENT_TYPES.map((option) => {
                 const active = employmentType === option.value;
                 return (
@@ -394,7 +471,7 @@ export function BookingForm() {
                     role="radio"
                     aria-checked={active}
                     onClick={() => setEmploymentType(option.value)}
-                    className={`min-h-[46px] rounded-lg border px-3.5 py-2.5 text-left text-sm font-medium transition-colors active:scale-[0.99] ${
+                    className={`min-h-[44px] rounded-lg border px-3 py-2 text-left text-xs font-medium leading-snug transition-colors active:scale-[0.99] sm:px-3.5 sm:py-2.5 sm:text-sm ${
                       active
                         ? "border-primary bg-primary/5 font-semibold text-midnight ring-1 ring-primary"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-surface-light"
@@ -407,17 +484,17 @@ export function BookingForm() {
             </div>
           </fieldset>
 
-          {/* Costo casa & Importo mutuo (text-base on mobile prevents iOS auto-zoom) */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {/* Costo casa & Importo mutuo (side-by-side 2-col on mobile too!) */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label
                 htmlFor="propertyPrice"
-                className="mb-1.5 block text-sm font-semibold text-midnight"
+                className="mb-1.5 block text-xs font-semibold text-midnight sm:text-sm"
               >
-                Costo della casa (€)
+                Costo casa (€)
               </label>
               <div className="relative">
-                <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm font-semibold text-muted">
+                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-muted">
                   €
                 </span>
                 <input
@@ -428,8 +505,8 @@ export function BookingForm() {
                   onChange={(e) =>
                     setPropertyPriceInput(formatNumberInput(e.target.value))
                   }
-                  className="min-h-[46px] w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-base tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
-                  placeholder="es. 220.000"
+                  className="min-h-[46px] w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-7 pr-2.5 text-base tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:pl-8 sm:pr-3.5 sm:text-sm"
+                  placeholder="220.000"
                 />
               </div>
             </div>
@@ -437,12 +514,12 @@ export function BookingForm() {
             <div>
               <label
                 htmlFor="mortgageAmount"
-                className="mb-1.5 block text-sm font-semibold text-midnight"
+                className="mb-1.5 block text-xs font-semibold text-midnight sm:text-sm"
               >
-                Importo mutuo richiesto (€) *
+                Importo mutuo (€) *
               </label>
               <div className="relative">
-                <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm font-semibold text-muted">
+                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-muted">
                   €
                 </span>
                 <input
@@ -454,17 +531,17 @@ export function BookingForm() {
                   onChange={(e) =>
                     setMortgageAmountInput(formatNumberInput(e.target.value))
                   }
-                  className="min-h-[46px] w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-base tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
-                  placeholder="es. 175.000"
+                  className="min-h-[46px] w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-7 pr-2.5 text-base tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:pl-8 sm:pr-3.5 sm:text-sm"
+                  placeholder="175.000"
                 />
               </div>
             </div>
           </div>
 
           {estimatedLtv !== null && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-surface-light px-4 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-surface-light px-3.5 py-2.5 text-xs sm:px-4">
               <span className="text-muted">
-                Percentuale finanziata (LTV stimato):{" "}
+                LTV stimato:{" "}
                 <strong className="tabular-nums text-midnight">
                   {estimatedLtv}%
                 </strong>
@@ -480,7 +557,7 @@ export function BookingForm() {
           )}
 
           {/* Dati anagrafici */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
             <div className="sm:col-span-2">
               <label
                 htmlFor="name"

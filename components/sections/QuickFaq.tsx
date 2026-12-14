@@ -16,19 +16,19 @@ export function QuickFaq() {
   return (
     <section
       id={SECTION_IDS.faq}
-      className="bg-surface-light py-12 sm:py-16 md:py-24"
+      className="overflow-x-clip bg-surface-light py-10 sm:py-16 md:py-24"
     >
       <SectionContainer>
-        <div className="grid gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Heading + Desktop Territorial Block */}
           <FadeIn className="lg:col-span-4">
-            <p className="text-sm font-medium text-primary">
+            <p className="text-xs font-semibold text-primary sm:text-sm sm:font-medium">
               Domande frequenti
             </p>
-            <h2 className="mt-2.5 font-display text-2xl font-bold leading-[1.15] tracking-tight text-midnight text-balance sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-bold leading-[1.15] tracking-tight text-midnight text-balance sm:mt-2.5 sm:text-3xl">
               Risposte chiare prima di scegliere il mutuo
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted sm:mt-4 sm:text-base">
+            <p className="mt-2.5 text-sm leading-relaxed text-muted sm:mt-4 sm:text-base">
               Tutte le informazioni essenziali su costi, tempi di prefattibilità,
               garanzia CONSAP, contratti di lavoro e operatività sul territorio.
             </p>
@@ -55,13 +55,13 @@ export function QuickFaq() {
                 const isOpen = openId === faq.id;
 
                 return (
-                  <div key={faq.id} className="py-4 sm:py-5">
+                  <div key={faq.id} className="py-3 sm:py-5">
                     <button
                       type="button"
                       onClick={() => toggle(faq.id)}
                       aria-expanded={isOpen}
                       aria-controls={`faq-panel-${faq.id}`}
-                      className="flex min-h-[44px] w-full items-center justify-between gap-4 text-left"
+                      className="flex min-h-[42px] w-full items-center justify-between gap-4 text-left sm:min-h-[44px]"
                     >
                       <span className="font-display text-sm font-semibold leading-snug text-midnight transition-colors hover:text-primary sm:text-base">
                         {faq.question}
@@ -82,7 +82,7 @@ export function QuickFaq() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="pt-2.5 text-sm leading-relaxed text-muted sm:pt-3">
+                        <p className="pt-2 text-[13px] leading-relaxed text-muted sm:pt-3 sm:text-sm">
                           {faq.answer}
                         </p>
                       </div>
@@ -92,18 +92,23 @@ export function QuickFaq() {
               })}
             </div>
 
-            {/* Territorial Block on Mobile (below FAQs so answers come first) */}
-            <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 lg:hidden">
-              <h3 className="font-display text-sm font-bold text-midnight">
+            {/* Compact Territorial Horizontal Strip on Mobile (< lg) */}
+            <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4 lg:hidden">
+              <p className="font-display text-xs font-bold text-midnight">
                 Area operativa · {BRAND.name}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                Consulenza mutui in presenza su appuntamento a Inzago per
-                privati e famiglie in tutta la Lombardia:
               </p>
-              <p className="mt-2.5 text-xs leading-relaxed text-slate-700">
-                {BRAND.territories.join(" · ")}
-              </p>
+              <div className="no-scrollbar mt-2 flex items-center gap-2 overflow-x-auto whitespace-nowrap text-xs text-slate-700">
+                {BRAND.territories.map((town, idx) => (
+                  <span key={town} className="inline-flex shrink-0 items-center gap-2">
+                    {idx > 0 && (
+                      <span aria-hidden="true" className="text-slate-300">
+                        ·
+                      </span>
+                    )}
+                    <span>{town}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </FadeIn>
         </div>

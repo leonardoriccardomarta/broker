@@ -14,16 +14,20 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: [
           "Googlebot",
           "Google-Extended",
+          "Bingbot",
           "GPTBot",
           "OAI-SearchBot",
           "ChatGPT-User",
           "PerplexityBot",
           "ClaudeBot",
           "anthropic-ai",
+          "Applebot-Extended",
+          "Meta-ExternalAgent",
         ],
         allow: "/",
       },
     ],
     sitemap: new URL("/sitemap.xml", siteUrl).toString(),
+    host: siteUrl.origin,
   };
 }

@@ -28,6 +28,25 @@ export function getStructuredData() {
     publisher: { "@id": `${origin}/#business` },
   };
 
+  const webPage = {
+    "@type": "WebPage",
+    "@id": `${origin}/#webpage`,
+    url: origin,
+    name: BRAND.fullTitle,
+    description: BRAND.description,
+    inLanguage: "it-IT",
+    isPartOf: { "@id": `${origin}/#website` },
+    about: { "@id": `${origin}/#business` },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${origin}${EDITORIAL_IMAGES.hero}`,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "#servizi h2", "#faq h2"],
+    },
+  };
+
   const advisors = TEAM_MEMBERS.map((member) => {
     const person: Record<string, unknown> = {
       "@type": "Person",
@@ -69,13 +88,14 @@ export function getStructuredData() {
     name: BRAND.name,
     alternateName: `${BRAND.name} – ${BRAND.founders}`,
     description:
-      "Consulenza indipendente sui mutui e sul credito per privati e famiglie a Inzago, Martesana, Milano, Bergamo e Lombardia. Prima consulenza gratuita con confronto tra oltre 25 banche.",
+      "Consulenza indipendente sui mutui e sul credito per privati e famiglie su appuntamento presso lo studio di Inzago (MI), in Martesana e nelle province di Milano e Bergamo. Prima consulenza gratuita con confronto tra oltre 25 banche.",
     url,
     email: privacyEmail,
     priceRange: "Prima consulenza gratuita",
     image: [
       `${origin}${EDITORIAL_IMAGES.hero}`,
       `${origin}${EDITORIAL_IMAGES.advisory}`,
+      `${origin}${EDITORIAL_IMAGES.planning}`,
     ],
     address: {
       "@type": "PostalAddress",
@@ -88,6 +108,14 @@ export function getStructuredData() {
       "@type": "GeoCoordinates",
       latitude: 45.5419,
       longitude: 9.4833,
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: privacyEmail,
+      ...(telephone ? { telephone } : {}),
+      areaServed: "IT",
+      availableLanguage: ["Italian"],
     },
     areaServed: [
       { "@type": "AdministrativeArea", name: "Lombardia" },
@@ -130,7 +158,7 @@ export function getStructuredData() {
           "@type": "Offer",
           name: "Prima consulenza mutui gratuita",
           description:
-            "Primo colloquio di analisi reddituale e prefattibilità mutuo gratuito e senza impegno, in ufficio a Inzago o online.",
+            "Primo colloquio di analisi reddituale e prefattibilità mutuo gratuito e senza impegno presso lo studio di Inzago o telefonicamente.",
           price: "0",
           priceCurrency: "EUR",
           availability: "https://schema.org/InStock",
@@ -194,6 +222,6 @@ export function getStructuredData() {
 
   return {
     "@context": "https://schema.org",
-    "@graph": [website, business, ...advisors, howTo, faqPage, breadcrumb],
+    "@graph": [website, webPage, business, ...advisors, howTo, faqPage, breadcrumb],
   };
 }

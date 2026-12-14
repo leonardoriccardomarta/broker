@@ -21,13 +21,13 @@ export type ButtonProps = ButtonOnlyProps | LinkProps;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white border border-primary hover:bg-primary-dark hover:border-primary-dark",
+    "bg-primary text-white border border-primary hover:bg-primary-dark hover:border-primary-dark shadow-xs hover:shadow-md",
   secondary:
     "bg-white text-midnight border border-slate-300 hover:border-midnight hover:bg-slate-50",
   accent:
-    "bg-accent text-white border border-accent hover:bg-[#09614b] hover:border-[#09614b]",
+    "bg-accent text-white border border-accent hover:bg-[#09614b] hover:border-[#09614b] shadow-xs hover:shadow-md",
   white:
-    "bg-white text-midnight border border-white hover:bg-slate-100",
+    "bg-white text-midnight border border-white hover:bg-slate-100 shadow-xs",
 };
 
 const sizeStyles = {
@@ -36,7 +36,7 @@ const sizeStyles = {
 };
 
 const baseClassName =
-  "inline-flex items-center justify-center rounded-lg font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center rounded-lg font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100";
 
 export function Button({
   variant = "primary",

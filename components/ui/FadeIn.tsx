@@ -6,15 +6,36 @@ interface FadeInProps {
   children: ReactNode;
   className?: string;
   delay?: number;
+  direction?: "up" | "left" | "right" | "none";
 }
 
-export function FadeIn({ children, className = "", delay = 0 }: FadeInProps) {
+const hiddenOffsets: Record<NonNullable<FadeInProps["direction"]>, string> = {
+  up: "opacity-0 translate-y-5",
+  left: "opacity-0 -translate-x-5",
+  right: "opacity-0 translate-x-5",
+  none: "opacity-0",
+};
+
+export function FadeIn({
+  children,
+  className = "",
+  delay = 0,
+  direction = "up",
+}: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const rafId = window.requestAnimationFrame(() => setIsVisible(true));
+      return () => window.cancelAnimationFrame(rafId);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -23,7 +44,7 @@ export function FadeIn({ children, className = "", delay = 0 }: FadeInProps) {
           observer.unobserve(element);
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
     );
 
     observer.observe(element);
@@ -33,10 +54,8 @@ export function FadeIn({ children, className = "", delay = 0 }: FadeInProps) {
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        isVisible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-4"
+      className={`transform-gpu transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isVisible ? "opacity-100 translate-x-0 translate-y-0" : hiddenOffsets[direction]
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >

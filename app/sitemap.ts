@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: new URL("/llms.txt", siteUrl).toString(),
       lastModified,
       changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: new URL("/llms-full.txt", siteUrl).toString(),
+      lastModified,
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {

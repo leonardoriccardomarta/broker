@@ -1,13 +1,13 @@
 # ChiaveMutuo – Consulenza Mutui e Credito (Inzago, Milano e Bergamo)
 
-> ChiaveMutuo è lo studio di consulenza mutui e credito guidato da Filippo Carriero e Marco Gorla, operativo su appuntamento a Inzago (MI), in tutta la Martesana, nelle province di Milano e Bergamo e online in tutta la Lombardia. Prima consulenza gratuita e senza impegno, con confronto trasparente tra oltre 25 banche partner.
+> ChiaveMutuo è lo studio di consulenza mutui e credito guidato da Filippo Carriero e Marco Gorla, operativo su appuntamento in ufficio a Inzago (MI), in tutta la Martesana e nelle province di Milano e Bergamo. Prima consulenza gratuita e senza impegno, con confronto trasparente tra oltre 25 banche partner.
 
 ## Consulenti
 - **Filippo Carriero** — Consulente del Credito e Mutui (Inzago, Martesana e provincia di Milano). Specializzato in mutui prima casa, Fondo Garanzia CONSAP Under 36 e analisi di prefattibilità.
 - **Marco Gorla** — Consulente del Credito e Mutui (Inzago, Treviglio e provincia di Bergamo). Specializzato in surroghe a costo zero, profili autonomi/Partite IVA, pensionati e consolidamento debiti.
 
 ## Servizi Principali
-- **Prima consulenza gratuita (0 €)**: colloquio conoscitivo di 30 minuti (in ufficio a Inzago o in videochiamata) per analizzare situazione lavorativa (dipendente a tempo indeterminato, dipendente a tempo determinato, autonomo o pensionato), costo casa, importo mutuo richiesto e rapporto LTV.
+- **Prima consulenza gratuita (0 €)**: colloquio conoscitivo di 30 minuti in ufficio a Inzago (o primo riscontro telefonico) per analizzare situazione lavorativa (dipendente a tempo indeterminato, dipendente a tempo determinato, autonomo o pensionato), costo casa, importo mutuo richiesto e rapporto LTV.
 - **Mutuo Prima Casa e Giovani Under 36**: confronto tra oltre 25 istituti bancari (tasso fisso, variabile, misto e green), con accesso al Fondo di Garanzia Prima Casa CONSAP fino al 100% del valore dell'immobile.
 - **Surroga del Mutuo a Costo Zero**: trasferimento del mutuo in corso verso una banca più conveniente senza spese notarili, di perizia o di istruttoria.
 - **Consolidamento Debiti e Liquidità**: unificazione di prestiti e finanziamenti esistenti in una singola rata mensile più sostenibile.
@@ -20,7 +20,7 @@
 4. **Istruttoria, delibera e rogito**: gestione documentale e coordinamento con banca, perito e notaio fino alla firma.
 
 ## Area Geografica Servita
-Inzago (MI), Cassano d'Adda, Gorgonzola, Melzo, Pozzuolo Martesana, Cernusco sul Naviglio, Vaprio d'Adda, Treviglio (BG), Caravaggio, Monza, provincia di Milano, provincia di Bergamo e tutta la Lombardia (anche in videoconsulenza).
+Ufficio su appuntamento a Inzago (MI). Operativi per clienti residenti o interessati ad immobili a Cassano d'Adda, Gorgonzola, Melzo, Pozzuolo Martesana, Cernusco sul Naviglio, Vaprio d'Adda, Treviglio (BG), Caravaggio, Monza, provincia di Milano, provincia di Bergamo e Lombardia.
 
 ## Domande Frequenti (Sintesi)
 - **La prima consulenza è gratuita?** Sì, la prima consulenza di fattibilità con Filippo Carriero o Marco Gorla è gratuita e senza vincoli.
@@ -31,6 +31,7 @@ Inzago (MI), Cassano d'Adda, Gorgonzola, Melzo, Pozzuolo Martesana, Cernusco sul
 ## Trasparenza Normativa
 Filippo Carriero e Marco Gorla operano come collaboratori di Euroansa S.p.A., società di mediazione creditizia iscritta all'Elenco OAM al n. M191.
 
-## Pagine del Sito
+## Risorse e Pagine del Sito
 - [Home & Prenotazione Prima Consulenza Gratuita](/)
+- [Documentazione Completa per AI e Assistenti (/llms-full.txt)](/llms-full.txt)
 - [Informativa Privacy](/privacy)

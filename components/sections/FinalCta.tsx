@@ -1,4 +1,5 @@
 import { Check, MessageCircle, Phone } from "lucide-react";
+import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { BRAND, FINAL_CTA, SECTION_IDS } from "@/lib/constants";
@@ -22,7 +23,7 @@ export function FinalCta() {
       <SectionContainer>
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Clear Expectation Setting */}
-          <div className="lg:col-span-5">
+          <FadeIn className="lg:col-span-5">
             <p className="text-sm font-medium text-primary">
               {FINAL_CTA.kicker}
             </p>
@@ -52,8 +53,8 @@ export function FinalCta() {
                 Riceviamo su appuntamento a {BRAND.officeLocation}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted">
-                Disponibili anche in videoconsulenza per clienti in tutta la
-                Lombardia ({BRAND.areaLine}).
+                Colloqui in ufficio a Inzago e primo riscontro telefonico per
+                clienti in tutta la zona ({BRAND.areaLine}).
               </p>
 
               {contact && (
@@ -62,14 +63,14 @@ export function FinalCta() {
                     href={contact.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#09614b]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-white whitespace-nowrap transition-all duration-200 hover:bg-[#09614b] active:scale-[0.98]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>WhatsApp diretto</span>
                   </a>
                   <a
                     href={contact.telHref}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-midnight whitespace-nowrap transition-colors hover:border-midnight"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-midnight whitespace-nowrap transition-all duration-200 hover:border-midnight hover:bg-slate-50 active:scale-[0.98]"
                   >
                     <Phone className="h-3.5 w-3.5 text-primary" />
                     <span>{contact.phoneDisplay}</span>
@@ -77,12 +78,12 @@ export function FinalCta() {
                 </div>
               )}
             </div>
-          </div>
+          </FadeIn>
 
           {/* Right Column: Interactive Booking Form */}
-          <div className="lg:col-span-7">
+          <FadeIn delay={100} className="lg:col-span-7">
             <BookingForm />
-          </div>
+          </FadeIn>
         </div>
       </SectionContainer>
     </section>

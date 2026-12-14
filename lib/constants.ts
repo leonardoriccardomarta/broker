@@ -52,11 +52,42 @@ export const LEGAL_ADVISORS = [
 ] as const;
 
 export const EDITORIAL_IMAGES = {
-  hero: "/images/editorial/hero-italian-home.jpg",
-  advisory: "/images/editorial/advisory-meeting-desk.jpg",
-  couple: "/images/editorial/couple-new-home.jpg",
-  planning: "/images/editorial/credit-planning-studio.jpg",
+  hero: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__5__ba7bcdd8.jpeg",
+  couple: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__4__4f56b5d4.jpeg",
+  advisory: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16_3555c2fa.jpeg",
+  planning: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.17__2__08a6c0fc.jpeg",
+  familyOffice: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.17__1__8743042b.jpeg",
 } as const;
+
+export const CLIENT_GALLERY = [
+  {
+    id: "rogito-firma",
+    src: EDITORIAL_IMAGES.advisory,
+    alt: "Filippo Carriero con un cliente al tavolo durante la firma del mutuo e del rogito notarile",
+    caption: "Assistenza completa fino alla firma",
+    location: "Inzago e provincia di Milano",
+    tag: "Rogito completato",
+    objectPosition: "object-top",
+  },
+  {
+    id: "clienti-ufficio-mappa",
+    src: EDITORIAL_IMAGES.planning,
+    alt: "Filippo Carriero nel nostro ufficio di Inzago con due clienti soddisfatti dopo la delibera del mutuo",
+    caption: "Consulenza diretta nel nostro ufficio",
+    location: "Ufficio di Inzago (MI)",
+    tag: "Delibera ottenuta",
+    objectPosition: "object-top",
+  },
+  {
+    id: "famiglia-ufficio",
+    src: EDITORIAL_IMAGES.familyOffice,
+    alt: "Filippo Carriero insieme a una famiglia seguita per l'acquisto della prima casa in Martesana",
+    caption: "Famiglie seguite passo dopo passo",
+    location: "Martesana · Milano e Bergamo",
+    tag: "Prima casa",
+    objectPosition: "object-top",
+  },
+] as const;
 
 export const SECTION_IDS = {
   servizi: "servizi",
@@ -102,7 +133,7 @@ export const HERO_METRICS = [
   {
     value: "1ª Gratis",
     label: "Prima consulenza gratuita",
-    detail: "Colloquio conoscitivo in ufficio o da remoto senza vincoli",
+    detail: "Colloquio conoscitivo in ufficio a Inzago o telefonico, senza vincoli",
   },
   {
     value: "Fino al 100%",
@@ -146,7 +177,7 @@ export const TEAM_MEMBERS = [
     territory: "Inzago, Martesana e provincia di Milano",
     bio: "Specializzato in mutui acquisto prima casa, garanzie CONSAP Under 36 e analisi di prefattibilità per famiglie e giovani coppie.",
     focus: ["Mutuo Prima Casa", "Garanzia CONSAP Under 36", "Prefattibilità"],
-    photo: "/team/filippo-carriero.jpg",
+    photo: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__1__691800ae.jpeg",
     initials: "FC",
   },
   {
@@ -156,7 +187,7 @@ export const TEAM_MEMBERS = [
     territory: "Inzago, Treviglio e provincia di Bergamo",
     bio: "Affianca clienti privati, lavoratori autonomi e pensionati nella scelta del finanziamento più sostenibile, dalla surroga al consolidamento debiti.",
     focus: ["Surroga e Rinegoziazione", "Autonomi e Partite IVA", "Consolidamento"],
-    photo: null as string | null,
+    photo: "/team/marco-gorla-avatar.jpg",
     initials: "MG",
   },
 ] as const;
@@ -176,7 +207,7 @@ export const SERVICES = [
     ],
     featured: true,
     image: EDITORIAL_IMAGES.couple,
-    imageAlt: "Giovane coppia sul terrazzo della nuova casa acquistata con mutuo",
+    imageAlt: "Giovane famiglia sorridente tra gli scatoloni del trasloco nella nuova casa",
   },
   {
     id: "surroga",
@@ -221,7 +252,7 @@ export const SERVICES = [
     ],
     featured: false,
     image: EDITORIAL_IMAGES.planning,
-    imageAlt: "Documentazione di pianificazione finanziaria e chiavi di casa su tavolo in pietra",
+    imageAlt: "Consulenza personalizzata presso lo studio di Inzago con i nostri clienti",
   },
 ] as const;
 
@@ -253,7 +284,7 @@ export const PROCESS_STEPS = [
   {
     number: "01",
     title: "Prima consulenza gratuita",
-    duration: "30 minuti · Ufficio o online",
+    duration: "30 minuti · In ufficio a Inzago",
     description:
       "Ascoltiamo il tuo obiettivo, verifichiamo redditi, tipologia contrattuale, prezzo dell'immobile e importo richiesto.",
   },
@@ -280,103 +311,142 @@ export const PROCESS_STEPS = [
   },
 ] as const;
 
+export type ReviewCategory = "tutti" | "prima-casa" | "surroga" | "autonomi";
+
 export const REVIEWS = [
   {
     id: "inzago-prima-casa",
-    initials: "M.R.",
+    category: "prima-casa" as const,
     name: "Marco R.",
     profile: "Dipendente a tempo indeterminato",
     town: "Inzago (MI)",
     service: "Mutuo Prima Casa 95%",
-    outcome: "Delibera ottenuta in 28 giorni",
-    text: "Avevamo bisogno di capire subito quanto poter spendere prima di fare una proposta. Nella prima consulenza gratuita Filippo ha chiarito ogni numero e ci ha seguiti fino al rogito senza intoppi.",
+    outcome: "Delibera in 28 giorni",
+    metricLabel: "Tempistica",
+    advisor: "Filippo Carriero",
+    challenge: "Budget da definire con certezza prima della proposta d'acquisto",
+    text: "Avevamo bisogno di capire subito quanto poter spendere prima di fare una proposta. Nella prima consulenza gratuita in ufficio Filippo ha chiarito ogni numero e ci ha seguiti fino al rogito senza intoppi.",
   },
   {
     id: "cassano-surroga",
-    initials: "A.B.",
+    category: "surroga" as const,
     name: "Andrea B.",
-    profile: "Famiglia con mutuo variabile",
+    profile: "Famiglia con mutuo a tasso variabile",
     town: "Cassano d'Adda (MI)",
     service: "Surroga a Tasso Fisso",
-    outcome: "-145 €/mese sulla rata",
+    outcome: "-145 €/mese",
+    metricLabel: "Risparmio mensile",
+    advisor: "Marco Gorla",
+    challenge: "Rata cresciuta con il variabile e necessità di bloccare il tasso",
     text: "Con il rialzo dei tassi la nostra rata era diventata pesante. Marco ha confrontato diverse banche e organizzato la surroga a costo zero: oggi risparmiamo 145 euro al mese con tasso bloccato.",
   },
   {
     id: "gorgonzola-under36",
-    initials: "S.T.",
+    category: "prima-casa" as const,
     name: "Silvia e Luca T.",
     profile: "Giovane coppia Under 36",
     town: "Gorgonzola (MI)",
     service: "Mutuo Giovani CONSAP",
-    outcome: "Finanziamento al 100%",
-    text: "La nostra filiale ci aveva detto che senza il 20% di anticipo non si poteva procedere. Grazie alla garanzia CONSAP hanno trovato la banca giusta e abbiamo comprato casa in Martesana.",
+    outcome: "100% finanziato",
+    metricLabel: "Copertura LTV",
+    advisor: "Filippo Carriero",
+    challenge: "Filiale tradizionale contraria senza il 20% di anticipo",
+    text: "La nostra banca ci aveva detto che senza il 20% di anticipo non si poteva procedere. Grazie alla garanzia CONSAP hanno trovato l'istituto giusto e abbiamo comprato casa in Martesana.",
   },
   {
     id: "treviglio-autonomo",
-    initials: "P.M.",
+    category: "autonomi" as const,
     name: "Paolo M.",
-    profile: "Lavoratore autonomo",
+    profile: "Lavoratore autonomo · Partita IVA",
     town: "Treviglio (BG)",
     service: "Consolidamento + Acquisto",
-    outcome: "Unica rata sostenibile",
-    text: "Con partita IVA e due finanziamenti aperti temevo un rifiuto. Hanno analizzato i bilanci prima di presentare la pratica e costruito una soluzione approvata al primo invio.",
+    outcome: "Approvato al 1° invio",
+    metricLabel: "Esito pratica",
+    advisor: "Marco Gorla",
+    challenge: "Redditi da partita IVA e due finanziamenti già in corso",
+    text: "Con partita IVA e due finanziamenti aperti temevo un rifiuto. Hanno analizzato i bilanci prima di presentare la pratica e costruito una soluzione sostenibile approvata al primo invio.",
   },
 ] as const;
+
+export type FaqCategory = "tutte" | "costi" | "requisiti" | "territorio";
+
+export const FAQ_CATEGORIES: { id: FaqCategory; label: string }[] = [
+  { id: "tutte", label: "Tutte le domande" },
+  { id: "costi", label: "Costi e tempi" },
+  { id: "requisiti", label: "Requisiti e CONSAP" },
+  { id: "territorio", label: "Metodo e ufficio" },
+];
 
 export const FAQS = [
   {
     id: "gratuita",
+    category: "costi" as const,
+    number: "01",
     question: "La prima consulenza sui mutui è davvero gratuita e senza impegno?",
     answer:
       "Sì. La prima consulenza con Filippo Carriero o Marco Gorla è completamente gratuita e non comporta alcun vincolo. Serve ad analizzare il tuo profilo lavorativo, il costo dell'immobile e l'importo desiderato per darti una valutazione chiara di fattibilità prima di prendere impegni.",
   },
   {
     id: "tempi-fattibilita",
+    category: "costi" as const,
+    number: "02",
     question: "In quanto tempo ricevo una risposta sulla fattibilità del mutuo?",
     answer:
       "Una volta condivisi i dati essenziali (tipologia di contratto, reddito netto, eventuali finanziamenti in corso e valore dell'immobile), forniamo un primo riscontro di prefattibilità indicativo entro 24–48 ore lavorative.",
   },
   {
     id: "tempo-determinato-autonomi",
+    category: "requisiti" as const,
+    number: "03",
     question: "Posso ottenere un mutuo con contratto a tempo determinato o da autonomo?",
     answer:
       "Sì, a seconda della continuità lavorativa, del settore, dell'anzianità della partita IVA o della presenza di un co-intestatario/garante. Non tutte le banche valutano allo stesso modo questi profili: il nostro lavoro consiste proprio nell'individuare gli istituti con criteri compatibili con la tua situazione.",
   },
   {
     id: "under-36-consap",
+    category: "requisiti" as const,
+    number: "04",
     question: "È possibile accedere a un mutuo al 100% con Fondo Garanzia CONSAP?",
     answer:
       "Sì. Per i richiedenti che rientrano nei requisiti del Fondo di Garanzia Prima Casa (CONSAP), come giovani under 36, giovani coppie o famiglie monogenitoriali con ISEE nei limiti previsti, selezioniamo gli istituti aderenti che finanziano oltre l'80% e fino al 100% del prezzo dell'immobile.",
   },
   {
     id: "perche-consulente",
+    category: "territorio" as const,
+    number: "05",
     question: "Qual è il vantaggio di rivolgersi a ChiaveMutuo rispetto a una singola filiale bancaria?",
     answer:
       "Una singola banca può offrire solo i propri prodotti e applica un'unica politica di delibera. Con ChiaveMutuo confronti oltre 25 banche in un unico incontro, risparmi settimane di appuntamenti in filiale, confronti il TAEG reale e hai un referente dedicato che segue la pratica fino al rogito.",
   },
   {
     id: "quanto-mutuo-chiedere",
+    category: "requisiti" as const,
+    number: "06",
     question: "Quanto mutuo posso richiedere in base al mio stipendio o reddito?",
     answer:
       "In linea generale le banche considerano sostenibile una rata mensile compresa tra il 30% e il 35% del reddito netto mensile del nucleo familiare, al netto di eventuali altri prestiti in corso e garantendo una quota di sussistenza minima. Durante la prima consulenza gratuita simuliamo l'importo massimo ottenibile in modo preciso.",
   },
   {
     id: "rifiuto-banca",
+    category: "costi" as const,
+    number: "07",
     question: "Cosa fare se una banca ha già rifiutato la mia richiesta di mutuo?",
     answer:
       "Un rifiuto presso un istituto non significa automaticamente che il mutuo non sia ottenibile altrove. Verifichiamo l'eventuale segnalazione in CRIF/banche dati, analizziamo il motivo della bocciatura e valutiamo come strutturare la richiesta verso una banca con parametri più coerenti.",
   },
   {
     id: "zone-servite",
-    question: "In quali zone operate per la consulenza mutui in presenza e online?",
+    category: "territorio" as const,
+    number: "08",
+    question: "Dove ricevete e in quali zone operate per la consulenza mutui?",
     answer:
-      "Riceviamo su appuntamento a Inzago e seguiamo clienti in tutta la Martesana (Cassano d'Adda, Gorgonzola, Melzo, Cernusco sul Naviglio, Vaprio d'Adda), nella provincia di Milano, nella provincia di Bergamo (Treviglio, Caravaggio e dintorni) e in tutta la Lombardia, anche tramite videoconsulenza.",
+      "Riceviamo su appuntamento nel nostro ufficio a Inzago (MI) e seguiamo clienti in tutta la Martesana (Cassano d'Adda, Gorgonzola, Melzo, Cernusco sul Naviglio, Vaprio d'Adda), nella provincia di Milano, nella provincia di Bergamo (Treviglio, Caravaggio e dintorni) e in tutta la Lombardia.",
   },
 ] as const;
 
 export const FINAL_CTA = {
-  kicker: "Prenotazione online",
+  kicker: "Prenota il tuo appuntamento",
   headline: "Prenota la tua prima consulenza gratuita",
   subheadline:
-    "Scegli giorno e orario disponibili nel calendario, inserisci i dettagli indicativi del tuo immobile e della tua situazione lavorativa: ti ricontattiamo con un'analisi preparata sul tuo caso.",
+    "Scegli giorno e orario disponibili nel calendario, inserisci i dettagli indicativi del tuo immobile e della tua situazione lavorativa: ti ricontattiamo per confermare l'appuntamento in ufficio a Inzago con un'analisi preparata sul tuo caso.",
 } as const;

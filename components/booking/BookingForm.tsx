@@ -257,8 +257,8 @@ export function BookingForm() {
             Prenota la prima consulenza gratuita
           </h3>
           <p className="mt-1 text-sm text-muted">
-            Durata {uiConfig.slotDurationMinutes} min · Ufficio a Inzago o
-            videoconsulenza
+            Durata {uiConfig.slotDurationMinutes} min · In ufficio a Inzago o
+            telefonica
           </p>
         </div>
         <span className="text-xs font-semibold tabular-nums text-primary">

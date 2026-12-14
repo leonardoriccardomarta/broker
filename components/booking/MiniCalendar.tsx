@@ -67,13 +67,13 @@ export function MiniCalendar({
   const canGoPrev = isSameMonth(viewMonth, today) || viewMonth > today;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-surface-light p-3 sm:p-4">
-      <div className="mb-2.5 flex items-center justify-between sm:mb-3">
+    <div className="w-full min-w-0 rounded-xl border border-slate-200 bg-surface-light p-2.5 sm:p-4">
+      <div className="mb-2 flex items-center justify-between sm:mb-3">
         <button
           type="button"
           onClick={() => setViewMonth((m) => subMonths(m, 1))}
           disabled={!canGoPrev}
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 sm:h-10 sm:w-10"
           aria-label="Mese precedente"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -84,7 +84,7 @@ export function MiniCalendar({
         <button
           type="button"
           onClick={() => setViewMonth((m) => addMonths(m, 1))}
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white active:scale-95"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white active:scale-95 sm:h-10 sm:w-10"
           aria-label="Mese successivo"
         >
           <ChevronRight className="h-4 w-4" />
@@ -115,7 +115,7 @@ export function MiniCalendar({
               disabled={!available}
               onClick={() => onSelect(key)}
               className={[
-                "relative mx-auto flex h-10 w-full max-w-[40px] items-center justify-center rounded-lg text-sm font-medium tabular-nums transition-colors active:scale-95",
+                "relative mx-auto flex h-9 w-full max-w-[38px] items-center justify-center rounded-lg text-xs font-medium tabular-nums transition-colors active:scale-95 sm:h-10 sm:max-w-[40px] sm:text-sm",
                 !inMonth && "text-slate-300",
                 inMonth && !available && "cursor-not-allowed text-slate-300",
                 inMonth &&

@@ -5,8 +5,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CLIENT_GALLERY, REVIEWS, SECTION_IDS } from "@/lib/constants";
 
 export function LocalReviews() {
-  const scrollingReviews = [...REVIEWS, ...REVIEWS];
-
   return (
     <section
       id={SECTION_IDS.recensioni}
@@ -62,44 +60,54 @@ export function LocalReviews() {
             className="pointer-events-none absolute inset-y-0 right-0 z-10 w-5 bg-gradient-to-l from-surface-light to-transparent sm:w-24"
           />
 
-          <div className="animate-marquee-reviews gap-3.5 py-2 sm:gap-5">
-            {scrollingReviews.map((review, index) => (
-              <article
-                key={`${review.id}-${index}`}
-                className="flex w-[275px] shrink-0 flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-soft transition-shadow duration-300 hover:shadow-card sm:w-[370px] sm:p-6"
+          <div className="animate-marquee-reviews py-2">
+            {[0, 1].map((dupIndex) => (
+              <div
+                key={dupIndex}
+                aria-hidden={dupIndex === 1}
+                className="flex shrink-0 gap-3.5 pr-3.5 sm:gap-5 sm:pr-5"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div
-                      className="flex items-center gap-0.5 text-amber-500"
-                      aria-label="Valutazione 5 su 5"
-                    >
-                      {Array.from({ length: 5 }).map((_, starIdx) => (
-                        <Star
-                          key={starIdx}
-                          className="h-3.5 w-3.5 fill-current"
-                        />
-                      ))}
+                {REVIEWS.map((review) => (
+                  <article
+                    key={`${dupIndex}-${review.id}`}
+                    className="flex w-[275px] shrink-0 flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-soft sm:w-[370px] sm:p-6"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <div
+                          className="flex items-center gap-0.5 text-amber-500"
+                          aria-label="Valutazione 5 su 5"
+                        >
+                          {Array.from({ length: 5 }).map((_, starIdx) => (
+                            <Star
+                              key={starIdx}
+                              className="h-3.5 w-3.5 fill-current"
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xs font-semibold tabular-nums text-accent">
+                          {review.outcome}
+                        </span>
+                      </div>
+
+                      <blockquote className="mt-3 text-[13px] leading-relaxed text-slate-700 sm:mt-4 sm:text-sm">
+                        &ldquo;{review.text}&rdquo;
+                      </blockquote>
                     </div>
-                    <span className="text-xs font-semibold tabular-nums text-accent">
-                      {review.outcome}
-                    </span>
-                  </div>
 
-                  <blockquote className="mt-3 text-[13px] leading-relaxed text-slate-700 sm:mt-4 sm:text-sm">
-                    &ldquo;{review.text}&rdquo;
-                  </blockquote>
-                </div>
-
-                <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs sm:mt-5 sm:pt-4">
-                  <div>
-                    <p className="font-semibold text-midnight">{review.name}</p>
-                    <p className="text-muted">
-                      {review.service} · {review.town}
-                    </p>
-                  </div>
-                </div>
-              </article>
+                    <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs sm:mt-5 sm:pt-4">
+                      <div>
+                        <p className="font-semibold text-midnight">
+                          {review.name}
+                        </p>
+                        <p className="text-muted">
+                          {review.service} · {review.town}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
             ))}
           </div>
         </div>

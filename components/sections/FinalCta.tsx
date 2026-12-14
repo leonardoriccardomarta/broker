@@ -23,7 +23,7 @@ export function FinalCta() {
       <SectionContainer>
         <div className="grid items-start gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Heading + Horizontal highlights strip on mobile / Full list on desktop */}
-          <FadeIn className="lg:col-span-5">
+          <FadeIn className="min-w-0 lg:col-span-5">
             <p className="text-xs font-semibold text-primary sm:text-sm sm:font-medium">
               {FINAL_CTA.kicker}
             </p>
@@ -95,7 +95,7 @@ export function FinalCta() {
           </FadeIn>
 
           {/* Right Column: Interactive Booking Form */}
-          <FadeIn delay={100} className="lg:col-span-7">
+          <FadeIn delay={100} className="min-w-0 lg:col-span-7">
             <BookingForm />
 
             {/* Compact Office & Direct Contact Bar below BookingForm on mobile (< lg) */}

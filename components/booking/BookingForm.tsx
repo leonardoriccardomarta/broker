@@ -5,7 +5,6 @@ import { addDays, format, parseISO } from "date-fns";
 import { it } from "date-fns/locale";
 import {
   AlertCircle,
-  Calendar as CalendarIcon,
   CheckCircle2,
   Clock,
   Loader2,
@@ -81,7 +80,6 @@ export function BookingForm() {
   const [step, setStep] = useState<Step>("datetime");
   const [date, setDate] = useState<string | null>(null);
   const selectedDate = date ?? dateOptions[0]?.value ?? "";
-  const [showMobileMonthPicker, setShowMobileMonthPicker] = useState(false);
   const [slots, setSlots] = useState<Slot[]>([]);
   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
   const [loadingSlots, setLoadingSlots] = useState(false);
@@ -277,89 +275,22 @@ export function BookingForm() {
 
       {step === "datetime" && (
         <div className="space-y-4 sm:space-y-6">
-          <div className="grid items-start gap-4 sm:gap-6 md:grid-cols-2">
-            {/* 1. Date picker: horizontal swipe date strip on mobile, full MiniCalendar on md+ */}
-            <div>
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold text-midnight">
-                  1. Scegli il giorno
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setShowMobileMonthPicker((prev) => !prev)}
-                  className="inline-flex min-h-[32px] items-center gap-1 text-xs font-semibold text-primary md:hidden"
-                >
-                  <CalendarIcon className="h-3.5 w-3.5" />
-                  <span>
-                    {showMobileMonthPicker ? "Vista rapida" : "Calendario"}
-                  </span>
-                </button>
-              </div>
-
-              {/* Mobile Horizontal Date Scroller (< md) */}
-              <div className="md:hidden">
-                {!showMobileMonthPicker ? (
-                  <div className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-2 overflow-x-auto px-1 pb-1">
-                    {dateOptions.map((opt) => {
-                      const active = selectedDate === opt.value;
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          onClick={() => setDate(opt.value)}
-                          className={`flex min-h-[66px] min-w-[60px] shrink-0 snap-start flex-col items-center justify-center rounded-xl border px-2.5 py-2 transition-all active:scale-[0.97] ${
-                            active
-                              ? "border-primary bg-primary text-white shadow-soft"
-                              : "border-slate-200 bg-surface-light text-midnight hover:border-primary/40"
-                          }`}
-                        >
-                          <span
-                            className={`text-[10px] font-medium uppercase tracking-wide ${
-                              active ? "text-sky-100" : "text-muted"
-                            }`}
-                          >
-                            {opt.weekday}
-                          </span>
-                          <span className="mt-0.5 font-display text-base font-bold tabular-nums leading-none">
-                            {opt.dayNum}
-                          </span>
-                          <span
-                            className={`mt-0.5 text-[10px] capitalize ${
-                              active ? "text-sky-100" : "text-muted"
-                            }`}
-                          >
-                            {opt.monthShort}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <MiniCalendar
-                    selectedDate={selectedDate}
-                    onSelect={(next) => {
-                      setDate(next);
-                      setShowMobileMonthPicker(false);
-                    }}
-                    workingDays={uiConfig.workingDays}
-                    daysAhead={uiConfig.daysAhead}
-                  />
-                )}
-              </div>
-
-              {/* Desktop Full Month Calendar (md+) */}
-              <div className="hidden md:block">
-                <MiniCalendar
-                  selectedDate={selectedDate}
-                  onSelect={setDate}
-                  workingDays={uiConfig.workingDays}
-                  daysAhead={uiConfig.daysAhead}
-                />
-              </div>
+          <div className="grid items-start gap-5 sm:gap-6 md:grid-cols-2">
+            {/* 1. Original MiniCalendar across both mobile and desktop */}
+            <div className="min-w-0">
+              <p className="mb-2.5 text-sm font-semibold text-midnight">
+                1. Scegli il giorno
+              </p>
+              <MiniCalendar
+                selectedDate={selectedDate}
+                onSelect={setDate}
+                workingDays={uiConfig.workingDays}
+                daysAhead={uiConfig.daysAhead}
+              />
             </div>
 
             {/* 2. Time Slots: compact 3-column grid on mobile, 2-column grid on md+ */}
-            <div>
+            <div className="min-w-0">
               <div className="mb-2 flex items-baseline justify-between gap-2">
                 <p className="text-sm font-semibold text-midnight">
                   2. Scegli l&apos;orario

@@ -19,7 +19,7 @@ export function Hero() {
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-12 md:py-16 lg:px-8 lg:py-20">
           <div className="grid items-stretch gap-5 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left column: Clear editorial proposition */}
-            <div className="flex flex-col justify-center lg:col-span-6">
+            <div className="flex min-w-0 flex-col justify-center lg:col-span-6">
               <p className="animate-hero-reveal text-xs font-semibold text-primary sm:text-sm sm:font-medium">
                 {HERO.kicker}
               </p>
@@ -90,7 +90,7 @@ export function Hero() {
             </div>
 
             {/* Right column: Compact 16:9 banner on mobile, full-stretch editorial photo on desktop */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div className="group animate-image-settle relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-midnight shadow-card sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[450px]">
                 <img
                   src={EDITORIAL_IMAGES.hero}

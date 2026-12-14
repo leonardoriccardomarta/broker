@@ -54,7 +54,7 @@ export function FadeIn({
   return (
     <div
       ref={ref}
-      className={`transform-gpu transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`min-w-0 transform-gpu transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible ? "opacity-100 translate-x-0 translate-y-0" : hiddenOffsets[direction]
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}

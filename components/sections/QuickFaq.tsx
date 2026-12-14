@@ -21,7 +21,7 @@ export function QuickFaq() {
       <SectionContainer>
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Heading + Desktop Territorial Block */}
-          <FadeIn className="lg:col-span-4">
+          <FadeIn className="min-w-0 lg:col-span-4">
             <p className="text-xs font-semibold text-primary sm:text-sm sm:font-medium">
               Domande frequenti
             </p>
@@ -49,7 +49,7 @@ export function QuickFaq() {
           </FadeIn>
 
           {/* Clean Simple Vertical Accordion with Smooth Slide */}
-          <FadeIn delay={90} className="lg:col-span-8">
+          <FadeIn delay={90} className="min-w-0 lg:col-span-8">
             <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4 sm:px-7">
               {FAQS.map((faq) => {
                 const isOpen = openId === faq.id;

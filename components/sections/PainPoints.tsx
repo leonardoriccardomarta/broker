@@ -18,7 +18,7 @@ export function PainPoints() {
       <SectionContainer>
         <div className="grid items-stretch gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Photo: compact horizontal banner below carousel on mobile, left full-stretch column on desktop */}
-          <FadeIn direction="left" className="order-2 lg:order-1 lg:col-span-5">
+          <FadeIn direction="left" className="order-2 min-w-0 lg:order-1 lg:col-span-5">
             <div className="group relative aspect-[16/9] overflow-hidden rounded-xl border border-slate-200 bg-midnight shadow-card sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[420px]">
               <img
                 src={EDITORIAL_IMAGES.advisory}
@@ -40,7 +40,7 @@ export function PainPoints() {
           </FadeIn>
 
           {/* Editorial Resolutions: horizontal swipe cards on mobile, editorial hairline list on desktop */}
-          <div className="order-1 flex flex-col justify-between lg:order-2 lg:col-span-7">
+          <div className="order-1 flex min-w-0 flex-col justify-between lg:order-2 lg:col-span-7">
             <FadeIn>
               <SectionHeading
                 eyebrow="Perché un consulente dedicato"

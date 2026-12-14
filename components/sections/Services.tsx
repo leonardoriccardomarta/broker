@@ -101,8 +101,8 @@ export function Services() {
                   onClick={() => scrollToCard(idx)}
                   className={`min-h-[40px] shrink-0 rounded-lg px-3.5 text-xs font-semibold whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-midnight text-white shadow-soft"
-                      : "border border-slate-200 bg-surface-light text-slate-700 active:bg-slate-200"
+                      ? "bg-primary text-white shadow-soft"
+                      : "border border-slate-200 bg-white text-midnight hover:border-primary/40 hover:text-primary active:bg-surface-light"
                   }`}
                 >
                   <span className="mr-1.5 tabular-nums opacity-75">

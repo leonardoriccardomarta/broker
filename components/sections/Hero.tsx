@@ -82,7 +82,7 @@ export function Hero() {
               <div className="group animate-image-settle relative h-full min-h-[290px] w-full overflow-hidden rounded-xl border border-slate-200 bg-midnight shadow-card sm:min-h-[380px] lg:min-h-[450px]">
                 <img
                   src={EDITORIAL_IMAGES.hero}
-                  alt="Giovane famiglia nella nuova casa luminosa dopo l'acquisto con mutuo seguito da ChiaveMutuo"
+                  alt="Interno luminoso di un appartamento moderno in Lombardia con chiavi di casa sul tavolo in travertino"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                 />

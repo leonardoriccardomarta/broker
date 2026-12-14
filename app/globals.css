@@ -12,6 +12,8 @@
   --surface-light: #f6f8fb;
   --surface-muted: #eef2f6;
   --success-light: #e7f6f1;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-dm-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 }
 
 @theme {
@@ -28,8 +30,8 @@
   --color-surface-light: var(--surface-light);
   --color-surface-muted: var(--surface-muted);
   --color-success-light: var(--success-light);
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-jakarta);
 
   --shadow-soft: 0px 2px 12px 0px rgba(11, 31, 58, 0.04);
   --shadow-card: 0px 12px 32px 0px rgba(11, 31, 58, 0.07);

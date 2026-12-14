@@ -28,9 +28,6 @@ Ufficio su appuntamento a Inzago (MI). Operativi per clienti residenti o interes
 - **Si può ottenere un mutuo con tempo determinato o da autonomo?** Sì, selezionando le banche con criteri compatibili con continuità lavorativa, bilanci o eventuali garanti.
 - **Si può ottenere un mutuo al 100%?** Sì, tramite gli istituti aderenti al Fondo di Garanzia Prima Casa (CONSAP) per chi rispetta i requisiti previsti.
 
-## Trasparenza Normativa
-Filippo Carriero e Marco Gorla operano come collaboratori di Euroansa S.p.A., società di mediazione creditizia iscritta all'Elenco OAM al n. M191.
-
 ## Risorse e Pagine del Sito
 - [Home & Prenotazione Prima Consulenza Gratuita](/)
 - [Documentazione Completa per AI e Assistenti (/llms-full.txt)](/llms-full.txt)

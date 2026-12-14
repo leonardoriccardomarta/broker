@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionContainer } from "@/components/ui/SectionContainer";
-import { BRAND, LEGAL_ADVISORS } from "@/lib/constants";
+import { BRAND } from "@/lib/constants";
 import { getContactLinks } from "@/lib/contact";
 
 export const metadata: Metadata = {
@@ -51,19 +51,10 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 I dati personali raccolti tramite il sito{" "}
                 <strong>{BRAND.name}</strong> sono trattati da{" "}
-                <strong>{BRAND.founders}</strong>, operanti quali collaboratori
-                di mediazione creditizia per conto di Euroansa S.p.A. (iscritta
-                all&apos;Elenco OAM al n. M191). Area operativa:{" "}
+                <strong>{BRAND.founders}</strong> per la gestione delle
+                richieste di consulenza mutui e credito. Area operativa:{" "}
                 {BRAND.areaLine}.
               </p>
-              <ul className="mt-3 list-disc space-y-1 pl-6 text-sm">
-                {LEGAL_ADVISORS.map((advisor) => (
-                  <li key={advisor.name}>
-                    {advisor.name} — {advisor.role} ({advisor.company} ·{" "}
-                    {advisor.oam}) · P.IVA: {advisor.vatNumber}
-                  </li>
-                ))}
-              </ul>
             </section>
 
             <section>

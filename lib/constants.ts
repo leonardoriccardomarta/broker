@@ -28,41 +28,23 @@ export const SITE = {
   name: BRAND.name,
   title: BRAND.tagline,
   legalLine:
-    "Collaboratori di Euroansa S.p.A., società di mediazione creditizia iscritta all'Elenco OAM al n. M191.",
+    "Consulenza Mutui e Credito · Filippo Carriero e Marco Gorla · Inzago (MI)",
   subLegalLine:
     "Filippo Carriero e Marco Gorla · Consulenza Mutui e Credito · Inzago (MI)",
   areaLine: BRAND.areaLine,
 } as const;
 
-export const LEGAL_ADVISORS = [
-  {
-    name: "Filippo Carriero",
-    role: "Collaboratore di mediazione creditizia",
-    company: "Euroansa S.p.A.",
-    oam: "Elenco OAM n. M191",
-    vatNumber: "da comunicare",
-  },
-  {
-    name: "Marco Gorla",
-    role: "Collaboratore di mediazione creditizia",
-    company: "Euroansa S.p.A.",
-    oam: "Elenco OAM n. M191",
-    vatNumber: "da comunicare",
-  },
-] as const;
-
 export const EDITORIAL_IMAGES = {
-  hero: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__5__ba7bcdd8.jpeg",
-  couple: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__4__4f56b5d4.jpeg",
-  advisory: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16_3555c2fa.jpeg",
-  planning: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.17__2__08a6c0fc.jpeg",
-  familyOffice: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.17__1__8743042b.jpeg",
+  hero: "/images/editorial/hero-italian-home.jpg",
+  couple: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__5__ba7bcdd8.jpeg",
+  advisory: "/images/editorial/advisory-office-desk.jpg",
+  planning: "/images/editorial/credit-planning-keys.jpg",
 } as const;
 
 export const CLIENT_GALLERY = [
   {
     id: "rogito-firma",
-    src: EDITORIAL_IMAGES.advisory,
+    src: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16_3555c2fa.jpeg",
     alt: "Filippo Carriero con un cliente al tavolo durante la firma del mutuo e del rogito notarile",
     caption: "Assistenza completa fino alla firma",
     location: "Inzago e provincia di Milano",
@@ -71,7 +53,7 @@ export const CLIENT_GALLERY = [
   },
   {
     id: "clienti-ufficio-mappa",
-    src: EDITORIAL_IMAGES.planning,
+    src: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.17__2__08a6c0fc.jpeg",
     alt: "Filippo Carriero nel nostro ufficio di Inzago con due clienti soddisfatti dopo la delibera del mutuo",
     caption: "Consulenza diretta nel nostro ufficio",
     location: "Ufficio di Inzago (MI)",
@@ -80,12 +62,21 @@ export const CLIENT_GALLERY = [
   },
   {
     id: "famiglia-ufficio",
-    src: EDITORIAL_IMAGES.familyOffice,
+    src: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.17__1__8743042b.jpeg",
     alt: "Filippo Carriero insieme a una famiglia seguita per l'acquisto della prima casa in Martesana",
     caption: "Famiglie seguite passo dopo passo",
     location: "Martesana · Milano e Bergamo",
     tag: "Prima casa",
     objectPosition: "object-top",
+  },
+  {
+    id: "giovane-famiglia-casa",
+    src: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__4__4f56b5d4.jpeg",
+    alt: "Giovane famiglia sorridente tra gli scatoloni del trasloco nella prima casa acquistata con mutuo",
+    caption: "Nuovi inizi con mutuo prima casa",
+    location: "Martesana e provincia di Milano",
+    tag: "Mutuo Giovani",
+    objectPosition: "object-center",
   },
 ] as const;
 
@@ -207,7 +198,7 @@ export const SERVICES = [
     ],
     featured: true,
     image: EDITORIAL_IMAGES.couple,
-    imageAlt: "Giovane famiglia sorridente tra gli scatoloni del trasloco nella nuova casa",
+    imageAlt: "Giovane famiglia nella nuova casa luminosa durante il trasloco",
   },
   {
     id: "surroga",
@@ -252,7 +243,7 @@ export const SERVICES = [
     ],
     featured: false,
     image: EDITORIAL_IMAGES.planning,
-    imageAlt: "Consulenza personalizzata presso lo studio di Inzago con i nostri clienti",
+    imageAlt: "Chiavi di casa, planimetria e pianificazione finanziaria su tavolo in travertino",
   },
 ] as const;
 

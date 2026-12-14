@@ -1,0 +1,610 @@
+15:52:44.484 Running build in Washington, D.C., USA (East) – iad1
+15:52:44.485 Build machine configuration: 2 cores, 8 GB
+15:52:44.564 Cloning github.com/leonardoriccardomarta/broker (Branch: main, Commit: 96cbbdf)
+15:52:45.238 Cloning completed: 672.000ms
+15:52:45.824 Restored build cache from previous deployment (6WjPhveTh4ishWkpAxWxr1FHi6Hb)
+15:52:46.552 Running "vercel build"
+15:52:46.566 Vercel CLI 68.9.0
+15:52:46.994 Installing dependencies...
+15:52:47.671 npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+15:52:48.235 
+15:52:48.236 up to date in 1s
+15:52:48.236 
+15:52:48.237 169 packages are looking for funding
+15:52:48.237   run `npm fund` for details
+15:52:48.238 npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+15:52:48.238 npm warn install-scripts   sharp@0.34.5 (install: node install/check.js || npm run build)
+15:52:48.238 npm warn install-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
+15:52:48.238 npm warn install-scripts
+15:52:48.239 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+15:52:48.258 Detected Next.js version: 16.2.9
+15:52:48.279 Running "npm run build"
+15:52:48.418 npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+15:52:48.444 
+15:52:48.444 > broker@0.1.0 build
+15:52:48.444 > next build
+15:52:48.444 
+15:52:49.434   Applying modifyConfig from Vercel
+15:52:49.453 ▲ Next.js 16.2.9 (Turbopack)
+15:52:49.454 
+15:52:49.505   Creating an optimized production build ...
+15:53:21.996 
+15:53:21.997 > Build error occurred
+15:53:22.003 Error: Turbopack build failed with 16 errors:
+15:53:22.004 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:7:8
+15:53:22.004 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.004    5 |   font-weight: 500;
+15:53:22.004    6 |   font-display: swap;
+15:53:22.004 >  7 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.004      |        ^
+15:53:22.004    8 |   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+15:53:22.004    9 | }
+15:53:22.004   10 | /* vietnamese */
+15:53:22.004 
+15:53:22.005 next/font/google queries have exactly one entry
+15:53:22.005 
+15:53:22.005 Debug info:
+15:53:22.005 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.005 - Execution of resolve failed
+15:53:22.005 - Execution of resolve_internal failed
+15:53:22.005 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.005 - next/font/google queries have exactly one entry
+15:53:22.006 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.006 
+15:53:22.006 Debug info:
+15:53:22.006 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.006 - next/font/google queries have exactly one entry
+15:53:22.006 
+15:53:22.006 
+15:53:22.006 Import trace:
+15:53:22.006   Server Component:
+15:53:22.006     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.006     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.006     ./app/layout.tsx
+15:53:22.006 
+15:53:22.006 https://nextjs.org/docs/messages/module-not-found
+15:53:22.006 
+15:53:22.006 
+15:53:22.006 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:16:8
+15:53:22.006 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.006   14 |   font-weight: 500;
+15:53:22.006   15 |   font-display: swap;
+15:53:22.006 > 16 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.006      |        ^
+15:53:22.006   17 |   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-0...
+15:53:22.007   18 | }
+15:53:22.007   19 | /* latin-ext */
+15:53:22.007 
+15:53:22.007 next/font/google queries have exactly one entry
+15:53:22.007 
+15:53:22.007 Debug info:
+15:53:22.007 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.007 - Execution of resolve failed
+15:53:22.007 - Execution of resolve_internal failed
+15:53:22.007 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.007 - next/font/google queries have exactly one entry
+15:53:22.007 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.007 
+15:53:22.007 Debug info:
+15:53:22.007 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.007 - next/font/google queries have exactly one entry
+15:53:22.007 
+15:53:22.007 
+15:53:22.007 Import trace:
+15:53:22.007   Server Component:
+15:53:22.007     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.008     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.008     ./app/layout.tsx
+15:53:22.008 
+15:53:22.008 https://nextjs.org/docs/messages/module-not-found
+15:53:22.008 
+15:53:22.008 
+15:53:22.008 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:25:8
+15:53:22.008 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.008   23 |   font-weight: 500;
+15:53:22.008   24 |   font-display: swap;
+15:53:22.008 > 25 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.008      |        ^
+15:53:22.008   26 |   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, ...
+15:53:22.008   27 | }
+15:53:22.008   28 | /* latin */
+15:53:22.008 
+15:53:22.008 next/font/google queries have exactly one entry
+15:53:22.008 
+15:53:22.008 Debug info:
+15:53:22.008 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.008 - Execution of resolve failed
+15:53:22.009 - Execution of resolve_internal failed
+15:53:22.009 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.009 - next/font/google queries have exactly one entry
+15:53:22.009 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.009 
+15:53:22.009 Debug info:
+15:53:22.009 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.009 - next/font/google queries have exactly one entry
+15:53:22.009 
+15:53:22.009 
+15:53:22.009 Import trace:
+15:53:22.009   Server Component:
+15:53:22.009     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.009     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.009     ./app/layout.tsx
+15:53:22.009 
+15:53:22.010 https://nextjs.org/docs/messages/module-not-found
+15:53:22.010 
+15:53:22.010 
+15:53:22.011 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:34:8
+15:53:22.011 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.011   32 |   font-weight: 500;
+15:53:22.011   33 |   font-display: swap;
+15:53:22.011 > 34 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.011      |        ^
+15:53:22.012   35 |   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+...
+15:53:22.012   36 | }
+15:53:22.012   37 | /* cyrillic-ext */
+15:53:22.012 
+15:53:22.012 next/font/google queries have exactly one entry
+15:53:22.012 
+15:53:22.012 Debug info:
+15:53:22.012 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.012 - Execution of resolve failed
+15:53:22.012 - Execution of resolve_internal failed
+15:53:22.013 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.013 - next/font/google queries have exactly one entry
+15:53:22.013 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.013 
+15:53:22.013 Debug info:
+15:53:22.013 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.013 - next/font/google queries have exactly one entry
+15:53:22.014 
+15:53:22.014 
+15:53:22.014 Import trace:
+15:53:22.014   Server Component:
+15:53:22.014     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.014     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.014     ./app/layout.tsx
+15:53:22.014 
+15:53:22.014 https://nextjs.org/docs/messages/module-not-found
+15:53:22.014 
+15:53:22.014 
+15:53:22.014 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:43:8
+15:53:22.015 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.015   41 |   font-weight: 600;
+15:53:22.015   42 |   font-display: swap;
+15:53:22.015 > 43 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.015      |        ^
+15:53:22.015   44 |   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+15:53:22.015   45 | }
+15:53:22.015   46 | /* vietnamese */
+15:53:22.015 
+15:53:22.015 next/font/google queries have exactly one entry
+15:53:22.015 
+15:53:22.015 Debug info:
+15:53:22.015 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.015 - Execution of resolve failed
+15:53:22.015 - Execution of resolve_internal failed
+15:53:22.015 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.016 - next/font/google queries have exactly one entry
+15:53:22.016 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.016 
+15:53:22.017 Debug info:
+15:53:22.017 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.017 - next/font/google queries have exactly one entry
+15:53:22.017 
+15:53:22.017 
+15:53:22.017 Import trace:
+15:53:22.017   Server Component:
+15:53:22.018     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.018     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.018     ./app/layout.tsx
+15:53:22.018 
+15:53:22.018 https://nextjs.org/docs/messages/module-not-found
+15:53:22.018 
+15:53:22.018 
+15:53:22.018 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:52:8
+15:53:22.018 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.019   50 |   font-weight: 600;
+15:53:22.019   51 |   font-display: swap;
+15:53:22.019 > 52 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.019      |        ^
+15:53:22.019   53 |   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-0...
+15:53:22.019   54 | }
+15:53:22.019   55 | /* latin-ext */
+15:53:22.019 
+15:53:22.019 next/font/google queries have exactly one entry
+15:53:22.019 
+15:53:22.020 Debug info:
+15:53:22.020 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.020 - Execution of resolve failed
+15:53:22.020 - Execution of resolve_internal failed
+15:53:22.020 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.020 - next/font/google queries have exactly one entry
+15:53:22.020 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.020 
+15:53:22.020 Debug info:
+15:53:22.020 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.021 - next/font/google queries have exactly one entry
+15:53:22.021 
+15:53:22.021 
+15:53:22.021 Import trace:
+15:53:22.021   Server Component:
+15:53:22.021     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.021     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.021     ./app/layout.tsx
+15:53:22.021 
+15:53:22.021 https://nextjs.org/docs/messages/module-not-found
+15:53:22.022 
+15:53:22.022 
+15:53:22.022 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:61:8
+15:53:22.022 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.022   59 |   font-weight: 600;
+15:53:22.022   60 |   font-display: swap;
+15:53:22.022 > 61 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.022      |        ^
+15:53:22.023   62 |   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, ...
+15:53:22.023   63 | }
+15:53:22.023   64 | /* latin */
+15:53:22.023 
+15:53:22.023 next/font/google queries have exactly one entry
+15:53:22.023 
+15:53:22.023 Debug info:
+15:53:22.023 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.023 - Execution of resolve failed
+15:53:22.023 - Execution of resolve_internal failed
+15:53:22.023 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.023 - next/font/google queries have exactly one entry
+15:53:22.023 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.023 
+15:53:22.023 Debug info:
+15:53:22.023 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.023 - next/font/google queries have exactly one entry
+15:53:22.024 
+15:53:22.024 
+15:53:22.024 Import trace:
+15:53:22.024   Server Component:
+15:53:22.024     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.024     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.025     ./app/layout.tsx
+15:53:22.025 
+15:53:22.025 https://nextjs.org/docs/messages/module-not-found
+15:53:22.025 
+15:53:22.025 
+15:53:22.025 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:70:8
+15:53:22.025 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.026   68 |   font-weight: 600;
+15:53:22.026   69 |   font-display: swap;
+15:53:22.026 > 70 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.026      |        ^
+15:53:22.026   71 |   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+...
+15:53:22.028   72 | }
+15:53:22.029   73 | /* cyrillic-ext */
+15:53:22.029 
+15:53:22.029 next/font/google queries have exactly one entry
+15:53:22.029 
+15:53:22.029 Debug info:
+15:53:22.029 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.029 - Execution of resolve failed
+15:53:22.029 - Execution of resolve_internal failed
+15:53:22.030 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.031 - next/font/google queries have exactly one entry
+15:53:22.031 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.031 
+15:53:22.031 Debug info:
+15:53:22.031 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.031 - next/font/google queries have exactly one entry
+15:53:22.031 
+15:53:22.031 
+15:53:22.031 Import trace:
+15:53:22.031   Server Component:
+15:53:22.031     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.031     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.031     ./app/layout.tsx
+15:53:22.031 
+15:53:22.031 https://nextjs.org/docs/messages/module-not-found
+15:53:22.032 
+15:53:22.032 
+15:53:22.033 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:79:8
+15:53:22.033 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.033   77 |   font-weight: 700;
+15:53:22.033   78 |   font-display: swap;
+15:53:22.033 > 79 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.033      |        ^
+15:53:22.033   80 |   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+15:53:22.033   81 | }
+15:53:22.033   82 | /* vietnamese */
+15:53:22.033 
+15:53:22.034 next/font/google queries have exactly one entry
+15:53:22.034 
+15:53:22.034 Debug info:
+15:53:22.034 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.034 - Execution of resolve failed
+15:53:22.034 - Execution of resolve_internal failed
+15:53:22.034 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.034 - next/font/google queries have exactly one entry
+15:53:22.034 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.034 
+15:53:22.034 Debug info:
+15:53:22.034 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.034 - next/font/google queries have exactly one entry
+15:53:22.034 
+15:53:22.034 
+15:53:22.034 Import trace:
+15:53:22.034   Server Component:
+15:53:22.034     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.034     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.034     ./app/layout.tsx
+15:53:22.034 
+15:53:22.034 https://nextjs.org/docs/messages/module-not-found
+15:53:22.034 
+15:53:22.034 
+15:53:22.034 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:88:8
+15:53:22.034 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.034   86 |   font-weight: 700;
+15:53:22.034   87 |   font-display: swap;
+15:53:22.034 > 88 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gs...
+15:53:22.034      |        ^
+15:53:22.034   89 |   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-0...
+15:53:22.034   90 | }
+15:53:22.034   91 | /* latin-ext */
+15:53:22.034 
+15:53:22.034 next/font/google queries have exactly one entry
+15:53:22.034 
+15:53:22.034 Debug info:
+15:53:22.034 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.034 - Execution of resolve failed
+15:53:22.034 - Execution of resolve_internal failed
+15:53:22.034 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.034 - next/font/google queries have exactly one entry
+15:53:22.034 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.034 
+15:53:22.034 Debug info:
+15:53:22.034 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.034 - next/font/google queries have exactly one entry
+15:53:22.034 
+15:53:22.034 
+15:53:22.035 Import trace:
+15:53:22.035   Server Component:
+15:53:22.035     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.035     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.035     ./app/layout.tsx
+15:53:22.035 
+15:53:22.035 https://nextjs.org/docs/messages/module-not-found
+15:53:22.035 
+15:53:22.035 
+15:53:22.035 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:97:8
+15:53:22.035 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.035    95 |   font-weight: 700;
+15:53:22.035    96 |   font-display: swap;
+15:53:22.035 >  97 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.g...
+15:53:22.035       |        ^
+15:53:22.035    98 |   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,...
+15:53:22.035    99 | }
+15:53:22.035   100 | /* latin */
+15:53:22.035 
+15:53:22.035 next/font/google queries have exactly one entry
+15:53:22.035 
+15:53:22.035 Debug info:
+15:53:22.035 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.035 - Execution of resolve failed
+15:53:22.035 - Execution of resolve_internal failed
+15:53:22.035 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.035 - next/font/google queries have exactly one entry
+15:53:22.035 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.035 
+15:53:22.035 Debug info:
+15:53:22.035 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.036 - next/font/google queries have exactly one entry
+15:53:22.037 
+15:53:22.037 
+15:53:22.037 Import trace:
+15:53:22.037   Server Component:
+15:53:22.037     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.037     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.037     ./app/layout.tsx
+15:53:22.037 
+15:53:22.037 https://nextjs.org/docs/messages/module-not-found
+15:53:22.037 
+15:53:22.038 
+15:53:22.038 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:106:8
+15:53:22.038 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.038   104 |   font-weight: 700;
+15:53:22.038   105 |   font-display: swap;
+15:53:22.038 > 106 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.g...
+15:53:22.038       |        ^
+15:53:22.038   107 |   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U...
+15:53:22.039   108 | }
+15:53:22.039   109 | /* cyrillic-ext */
+15:53:22.039 
+15:53:22.039 next/font/google queries have exactly one entry
+15:53:22.039 
+15:53:22.039 Debug info:
+15:53:22.039 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.039 - Execution of resolve failed
+15:53:22.039 - Execution of resolve_internal failed
+15:53:22.039 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.040 - next/font/google queries have exactly one entry
+15:53:22.040 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.040 
+15:53:22.040 Debug info:
+15:53:22.040 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.040 - next/font/google queries have exactly one entry
+15:53:22.040 
+15:53:22.040 
+15:53:22.040 Import trace:
+15:53:22.040   Server Component:
+15:53:22.040     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.040     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.041     ./app/layout.tsx
+15:53:22.041 
+15:53:22.041 https://nextjs.org/docs/messages/module-not-found
+15:53:22.041 
+15:53:22.041 
+15:53:22.041 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:115:8
+15:53:22.041 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.041   113 |   font-weight: 800;
+15:53:22.041   114 |   font-display: swap;
+15:53:22.042 > 115 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.g...
+15:53:22.042       |        ^
+15:53:22.042   116 |   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+15:53:22.042   117 | }
+15:53:22.042   118 | /* vietnamese */
+15:53:22.043 
+15:53:22.043 next/font/google queries have exactly one entry
+15:53:22.043 
+15:53:22.043 Debug info:
+15:53:22.047 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.047 - Execution of resolve failed
+15:53:22.048 - Execution of resolve_internal failed
+15:53:22.048 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.048 - next/font/google queries have exactly one entry
+15:53:22.048 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.048 
+15:53:22.048 Debug info:
+15:53:22.048 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.048 - next/font/google queries have exactly one entry
+15:53:22.048 
+15:53:22.048 
+15:53:22.048 Import trace:
+15:53:22.048   Server Component:
+15:53:22.049     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.049     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.049     ./app/layout.tsx
+15:53:22.049 
+15:53:22.049 https://nextjs.org/docs/messages/module-not-found
+15:53:22.049 
+15:53:22.050 
+15:53:22.050 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:124:8
+15:53:22.050 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.050   122 |   font-weight: 800;
+15:53:22.050   123 |   font-display: swap;
+15:53:22.050 > 124 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.g...
+15:53:22.050       |        ^
+15:53:22.050   125 |   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-...
+15:53:22.050   126 | }
+15:53:22.050   127 | /* latin-ext */
+15:53:22.050 
+15:53:22.050 next/font/google queries have exactly one entry
+15:53:22.050 
+15:53:22.050 Debug info:
+15:53:22.050 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.050 - Execution of resolve failed
+15:53:22.050 - Execution of resolve_internal failed
+15:53:22.050 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.050 - next/font/google queries have exactly one entry
+15:53:22.050 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.050 
+15:53:22.050 Debug info:
+15:53:22.050 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.050 - next/font/google queries have exactly one entry
+15:53:22.050 
+15:53:22.050 
+15:53:22.050 Import trace:
+15:53:22.050   Server Component:
+15:53:22.050     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.050     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.050     ./app/layout.tsx
+15:53:22.050 
+15:53:22.050 https://nextjs.org/docs/messages/module-not-found
+15:53:22.050 
+15:53:22.050 
+15:53:22.050 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:133:8
+15:53:22.050 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.050   131 |   font-weight: 800;
+15:53:22.051   132 |   font-display: swap;
+15:53:22.051 > 133 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.g...
+15:53:22.051       |        ^
+15:53:22.051   134 |   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,...
+15:53:22.051   135 | }
+15:53:22.051   136 | /* latin */
+15:53:22.051 
+15:53:22.051 next/font/google queries have exactly one entry
+15:53:22.051 
+15:53:22.051 Debug info:
+15:53:22.051 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.051 - Execution of resolve failed
+15:53:22.051 - Execution of resolve_internal failed
+15:53:22.051 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.051 - next/font/google queries have exactly one entry
+15:53:22.051 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.051 
+15:53:22.052 Debug info:
+15:53:22.052 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.052 - next/font/google queries have exactly one entry
+15:53:22.052 
+15:53:22.052 
+15:53:22.052 Import trace:
+15:53:22.052   Server Component:
+15:53:22.052     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.052     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.052     ./app/layout.tsx
+15:53:22.052 
+15:53:22.052 https://nextjs.org/docs/messages/module-not-found
+15:53:22.052 
+15:53:22.053 
+15:53:22.053 [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:142:8
+15:53:22.053 Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+15:53:22.053   140 |   font-weight: 800;
+15:53:22.053   141 |   font-display: swap;
+15:53:22.053 > 142 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.g...
+15:53:22.053       |        ^
+15:53:22.053   143 |   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U...
+15:53:22.053   144 | }
+15:53:22.053   145 | @font-face {
+15:53:22.053 
+15:53:22.053 next/font/google queries have exactly one entry
+15:53:22.053 
+15:53:22.053 Debug info:
+15:53:22.053 - Execution of *AssetContext::process_resolve_result failed
+15:53:22.053 - Execution of resolve failed
+15:53:22.053 - Execution of resolve_internal failed
+15:53:22.053 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.053 - next/font/google queries have exactly one entry
+15:53:22.053 Error while looking up import map: next/font/google queries have exactly one entry
+15:53:22.053 
+15:53:22.053 Debug info:
+15:53:22.054 - Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+15:53:22.054 - next/font/google queries have exactly one entry
+15:53:22.054 
+15:53:22.054 
+15:53:22.054 Import trace:
+15:53:22.054   Server Component:
+15:53:22.054     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css
+15:53:22.054     [next]/internal/font/google/plus_jakarta_sans_3e5601b6.js
+15:53:22.054     ./app/layout.tsx
+15:53:22.054 
+15:53:22.054 https://nextjs.org/docs/messages/module-not-found
+15:53:22.054 
+15:53:22.054 
+15:53:22.054     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:7:8)
+15:53:22.054     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.054     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:16:8)
+15:53:22.054     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.054     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:25:8)
+15:53:22.054     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.054     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:34:8)
+15:53:22.054     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:43:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:52:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:61:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:70:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:79:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:88:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:97:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:106:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:115:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:124:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:133:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.055     at <unknown> ([next]/internal/font/google/plus_jakarta_sans_3e5601b6.module.css:142:8)
+15:53:22.055     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+15:53:22.180 Error: [BUILD_UTILS_SPAWN_1] Command "npm run build" exited with 1

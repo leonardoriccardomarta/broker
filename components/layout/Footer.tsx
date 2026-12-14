@@ -4,14 +4,13 @@ import { SectionContainer } from "@/components/ui/SectionContainer";
 import {
   BOOKING_HREF,
   BRAND,
-  LEGAL_ADVISORS,
   NAV_LINKS,
   PRIVACY_PATH,
 } from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-midnight text-slate-300 pb-20 md:pb-10">
+    <footer className="border-t border-slate-800 bg-midnight pb-20 text-slate-300 md:pb-10">
       <SectionContainer className="py-12 md:py-14">
         {/* Top Row: Personal Brand Wordmark + Quiet Navigation */}
         <div className="flex flex-col gap-6 border-b border-slate-800 pb-8 md:flex-row md:items-center md:justify-between">
@@ -58,26 +57,8 @@ export function Footer() {
           </nav>
         </div>
 
-        {/* Mandatory Regulatory Disclosure ONLY at the bottom for Filippo Carriero & Marco Gorla */}
-        <div className="mt-8 space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {LEGAL_ADVISORS.map((advisor) => (
-              <div
-                key={advisor.name}
-                className="rounded-lg border border-slate-800 bg-navy/60 px-4 py-3.5 text-xs leading-relaxed text-slate-300"
-              >
-                <p className="font-semibold text-white">{advisor.name}</p>
-                <p className="mt-1 text-slate-400">
-                  {advisor.role} per conto di {advisor.company}, società di
-                  mediazione creditizia iscritta all&apos;{advisor.oam}.
-                </p>
-                <p className="mt-1 tabular-nums text-slate-400">
-                  P.IVA: {advisor.vatNumber}
-                </p>
-              </div>
-            ))}
-          </div>
-
+        {/* Clean Bottom Legal & Copyright Row (no company affiliation cards) */}
+        <div className="mt-7 space-y-5">
           <p className="max-w-5xl text-[11px] leading-relaxed text-slate-400">
             Messaggio pubblicitario con finalità promozionale. Prima della
             conclusione del contratto prendere visione delle Informazioni

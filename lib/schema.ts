@@ -2,7 +2,6 @@ import {
   BRAND,
   EDITORIAL_IMAGES,
   FAQS,
-  LEGAL_ADVISORS,
   PROCESS_STEPS,
   SERVICES,
   TEAM_MEMBERS,
@@ -136,11 +135,6 @@ export function getStructuredData() {
     ],
     founder: advisors.map((a) => ({ "@id": a["@id"] })),
     employee: advisors.map((a) => ({ "@id": a["@id"] })),
-    memberOf: {
-      "@type": "Organization",
-      name: "Euroansa S.p.A.",
-      description: `Società di mediazione creditizia iscritta all'Elenco OAM al n. M191. Collaboratori: ${LEGAL_ADVISORS.map((a) => a.name).join(" e ")}.`,
-    },
     knowsAbout: [
       "Mutuo prima casa",
       "Mutuo 100% Fondo Garanzia CONSAP",

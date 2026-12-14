@@ -17,7 +17,7 @@ export function LocalReviews() {
           <SectionHeading
             eyebrow="Risultati sul territorio"
             title="Famiglie reali, pratiche concluse fino al rogito"
-            subtitle="Nel nostro ufficio di Inzago accompagniamo ogni cliente dalla prefattibilità alla firma: alcuni momenti reali con i nostri clienti e le recensioni di chi ha scelto ChiaveMutuo."
+            subtitle="Nel nostro ufficio di Inzago accompagniamo ogni cliente dalla prefattibilità alla firma: alcuni momenti reali con i nostri clienti e le recensioni di chi ha scelto MutuInzago."
           />
         </FadeIn>
 

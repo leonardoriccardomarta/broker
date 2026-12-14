@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   description: BRAND.description,
   keywords: [
-    "ChiaveMutuo",
+    "MutuInzago",
     "consulenza mutui Inzago",
     "mutui Inzago",
     "mutui Martesana",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
         url: ogImageUrl,
         width: 1408,
         height: 1056,
-        alt: "ChiaveMutuo – Consulenza Mutui a Inzago, Milano e Bergamo",
+        alt: "MutuInzago – Consulenza Mutui a Inzago, Milano e Bergamo",
       },
     ],
   },

@@ -1,7 +1,7 @@
 export const BRAND = {
-  name: "ChiaveMutuo",
+  name: "MutuInzago",
   tagline: "Consulenza Mutui e Credito",
-  fullTitle: "ChiaveMutuo – Consulenza Mutui Inzago, Milano e Bergamo",
+  fullTitle: "MutuInzago – Consulenza Mutui Inzago, Milano e Bergamo",
   description:
     "Prima consulenza gratuita sui mutui con Filippo Carriero e Marco Gorla. Confrontiamo oltre 25 banche a Inzago, Martesana, Milano e Bergamo.",
   founders: "Filippo Carriero e Marco Gorla",
@@ -20,7 +20,7 @@ export const BRAND = {
     "Milano",
     "Bergamo",
   ],
-  email: "info@chiavemutuo.it",
+  email: "info@mutuinzago.it",
   officeLocation: "Inzago (MI) · Martesana",
 } as const;
 
@@ -28,11 +28,26 @@ export const SITE = {
   name: BRAND.name,
   title: BRAND.tagline,
   legalLine:
-    "Consulenza Mutui e Credito · Filippo Carriero e Marco Gorla · Inzago (MI)",
+    "Consulenti Creditizi di Euroansa S.p.A., Società di mediazione creditizia OAM M191.",
   subLegalLine:
     "Filippo Carriero e Marco Gorla · Consulenza Mutui e Credito · Inzago (MI)",
   areaLine: BRAND.areaLine,
 } as const;
+
+export const LEGAL_ADVISORS = [
+  {
+    name: "Filippo Carriero",
+    disclosure:
+      "Consulente Creditizio di Euroansa S.p.A., Società di mediazione creditizia OAM M191",
+    vatNumber: "04795940164",
+  },
+  {
+    name: "Marco Gorla",
+    disclosure:
+      "Consulente Creditizio di Euroansa S.p.A., Società di mediazione creditizia OAM M191",
+    vatNumber: "14397930968",
+  },
+] as const;
 
 export const EDITORIAL_IMAGES = {
   hero: "/images/editorial/hero-italian-home.jpg",
@@ -422,9 +437,9 @@ export const FAQS = [
     id: "perche-consulente",
     category: "territorio" as const,
     number: "05",
-    question: "Qual è il vantaggio di rivolgersi a ChiaveMutuo rispetto a una singola filiale bancaria?",
+    question: "Qual è il vantaggio di rivolgersi a MutuInzago rispetto a una singola filiale bancaria?",
     answer:
-      "Una singola banca può offrire solo i propri prodotti e applica un'unica politica di delibera. Con ChiaveMutuo confronti oltre 25 banche in un unico incontro, risparmi settimane di appuntamenti in filiale, confronti il TAEG reale e hai un referente dedicato che segue la pratica fino al rogito.",
+      "Una singola banca può offrire solo i propri prodotti e applica un'unica politica di delibera. Con MutuInzago confronti oltre 25 banche in un unico incontro, risparmi settimane di appuntamenti in filiale, confronti il TAEG reale e hai un referente dedicato che segue la pratica fino al rogito.",
   },
   {
     id: "quanto-mutuo-chiedere",

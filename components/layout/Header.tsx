@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { BrandMark } from "@/components/ui/BrandMark";
+import { BrandWordmark } from "@/components/ui/BrandMark";
 import { Button } from "@/components/ui/Button";
-import { BOOKING_HREF, BRAND, NAV_LINKS } from "@/lib/constants";
+import { BOOKING_HREF, NAV_LINKS } from "@/lib/constants";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -27,15 +27,12 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Single-line MutuInzago Brand Wordmark */}
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 whitespace-nowrap shrink-0"
+          className="inline-flex items-center whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90"
         >
-          <BrandMark className="h-7 w-7 transition-transform duration-200 group-hover:scale-105" />
-          <span className="font-display text-lg font-bold tracking-tight text-midnight">
-            {BRAND.name}
-          </span>
+          <BrandWordmark />
         </Link>
 
         {/* Zone 2: 5 concise single-line text nav links */}
@@ -83,7 +80,9 @@ export function Header() {
 
       <div
         className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
-          mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+          mobileOpen
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none"
         }`}
       >
         <div className="overflow-hidden">

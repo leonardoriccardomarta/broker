@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionContainer } from "@/components/ui/SectionContainer";
-import { BRAND } from "@/lib/constants";
+import { BRAND, LEGAL_ADVISORS } from "@/lib/constants";
 import { getContactLinks } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Informativa Privacy",
   description:
-    "Informativa sul trattamento dei dati personali per le prenotazioni della prima consulenza gratuita sui mutui con ChiaveMutuo.",
+    "Informativa sul trattamento dei dati personali per le prenotazioni della prima consulenza gratuita sui mutui con MutuInzago.",
   alternates: {
     canonical: "/privacy",
   },
@@ -55,6 +55,14 @@ export default function PrivacyPage() {
                 richieste di consulenza mutui e credito. Area operativa:{" "}
                 {BRAND.areaLine}.
               </p>
+              <ul className="mt-3 list-disc space-y-1 pl-6 text-sm">
+                {LEGAL_ADVISORS.map((advisor) => (
+                  <li key={advisor.name}>
+                    {advisor.name} — {advisor.disclosure} – P.IVA{" "}
+                    {advisor.vatNumber}
+                  </li>
+                ))}
+              </ul>
             </section>
 
             <section>

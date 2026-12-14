@@ -1,5 +1,5 @@
 const DEFAULT_WHATSAPP_MESSAGE =
-  "Buongiorno, vorrei prenotare una prima consulenza gratuita sui mutui con Filippo Carriero e Marco Gorla (ChiaveMutuo).";
+  "Buongiorno, vorrei prenotare una prima consulenza gratuita sui mutui con Filippo Carriero e Marco Gorla (MutuInzago).";
 
 export type ContactLinks = {
   telHref: string;

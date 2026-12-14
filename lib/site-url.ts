@@ -1,4 +1,4 @@
-const FALLBACK_SITE_URL = "https://chiavemutuo.it";
+const FALLBACK_SITE_URL = "https://mutuinzago.it";
 
 export function getSiteUrl(): URL {
   const raw =

@@ -179,7 +179,7 @@ export function getStructuredData() {
     "@id": `${origin}/#howto`,
     name: "Come ottenere un mutuo casa a Inzago, Milano e Bergamo in 4 fasi",
     description:
-      "Il percorso operativo di ChiaveMutuo dalla prima consulenza gratuita al confronto tra oltre 25 banche fino al rogito notarile.",
+      "Il percorso operativo di MutuInzago dalla prima consulenza gratuita al confronto tra oltre 25 banche fino al rogito notarile.",
     step: PROCESS_STEPS.map((step, index) => ({
       "@type": "HowToStep",
       position: index + 1,

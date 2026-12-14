@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StickyMobileCta } from "@/components/layout/StickyMobileCta";
@@ -10,6 +10,13 @@ import "./globals.css";
 
 const siteUrl = getSiteUrl();
 const ogImageUrl = new URL(EDITORIAL_IMAGES.hero, siteUrl).toString();
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -110,7 +117,7 @@ export default function RootLayout({
         <Analytics />
         <JsonLd />
         <Header />
-        <main className="pb-20 md:pb-0">{children}</main>
+        <main>{children}</main>
         <Footer />
         <StickyMobileCta />
       </body>

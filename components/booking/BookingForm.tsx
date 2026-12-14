@@ -202,14 +202,14 @@ export function BookingForm() {
     );
 
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-left shadow-card md:p-10">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 text-left shadow-card sm:p-8 md:p-10">
         <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-success-light text-accent">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="mt-5 font-display text-2xl font-bold text-midnight">
+        <h3 className="mt-5 font-display text-xl font-bold text-midnight sm:text-2xl">
           Prima consulenza prenotata
         </h3>
-        <p className="mt-2 text-base text-muted leading-relaxed">
+        <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
           Abbiamo registrato la tua richiesta per{" "}
           <span className="font-semibold capitalize text-midnight">{when}</span>
           . Filippo Carriero o Marco Gorla ti ricontatterà prima
@@ -236,6 +236,7 @@ export function BookingForm() {
           <Button
             type="button"
             variant="secondary"
+            className="min-h-[46px] w-full sm:w-auto"
             onClick={() => {
               setStep("datetime");
               setSelectedSlot(null);
@@ -250,25 +251,27 @@ export function BookingForm() {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-card sm:p-7 md:p-8">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-5">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-card sm:p-7 md:p-8">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 sm:mb-6 sm:pb-5">
         <div>
           <h3 className="font-display text-lg font-bold text-midnight sm:text-xl">
             Prenota la prima consulenza gratuita
           </h3>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-xs text-muted sm:text-sm">
             Durata {uiConfig.slotDurationMinutes} min · In ufficio a Inzago o
             telefonica
           </p>
         </div>
         <span className="text-xs font-semibold tabular-nums text-primary">
-          {step === "datetime" ? "Fase 1 di 2 · Data e ora" : "Fase 2 di 2 · Dati pratica"}
+          {step === "datetime"
+            ? "Fase 1 di 2 · Data e ora"
+            : "Fase 2 di 2 · Dati pratica"}
         </span>
       </div>
 
       {step === "datetime" && (
-        <div className="space-y-6">
-          <div className="grid items-start gap-6 md:grid-cols-2">
+        <div className="space-y-5 sm:space-y-6">
+          <div className="grid items-start gap-5 sm:gap-6 md:grid-cols-2">
             <div>
               <p className="mb-2.5 text-sm font-semibold text-midnight">
                 1. Scegli il giorno
@@ -292,17 +295,17 @@ export function BookingForm() {
               )}
 
               {loadingSlots ? (
-                <div className="flex min-h-[250px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-surface-light text-sm text-muted">
+                <div className="flex min-h-[180px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-surface-light text-sm text-muted sm:min-h-[250px]">
                   <Loader2 className="h-4 w-4 animate-spin text-primary" />
                   <span>Caricamento orari...</span>
                 </div>
               ) : slots.length === 0 ? (
-                <div className="flex min-h-[250px] items-center justify-center rounded-xl border border-slate-200 bg-surface-light px-4 text-center text-sm text-muted">
+                <div className="flex min-h-[180px] items-center justify-center rounded-xl border border-slate-200 bg-surface-light px-4 text-center text-sm text-muted sm:min-h-[250px]">
                   Nessuna fascia disponibile per questo giorno. Seleziona
                   un&apos;altra data.
                 </div>
               ) : (
-                <div className="grid max-h-[270px] grid-cols-2 gap-2 overflow-y-auto pr-1">
+                <div className="grid max-h-[240px] grid-cols-2 gap-2 overflow-y-auto overscroll-contain pr-1 sm:max-h-[270px]">
                   {slots.map((slot) => {
                     const active = selectedSlot?.start === slot.start;
                     return (
@@ -310,7 +313,7 @@ export function BookingForm() {
                         key={slot.start}
                         type="button"
                         onClick={() => setSelectedSlot(slot)}
-                        className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold tabular-nums transition-colors ${
+                        className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold tabular-nums transition-colors active:scale-[0.98] ${
                           active
                             ? "border-primary bg-primary text-white"
                             : "border-slate-200 bg-white text-midnight hover:border-primary/50 hover:bg-surface-light"
@@ -344,7 +347,7 @@ export function BookingForm() {
             type="button"
             variant="primary"
             size="lg"
-            className="w-full"
+            className="min-h-[48px] w-full"
             disabled={!selectedSlot}
             onClick={() => {
               setError(null);
@@ -370,7 +373,7 @@ export function BookingForm() {
                 setError(null);
                 setStep("datetime");
               }}
-              className="text-xs font-semibold text-primary hover:underline"
+              className="min-h-[36px] text-xs font-semibold text-primary hover:underline"
             >
               Cambia orario
             </button>
@@ -391,7 +394,7 @@ export function BookingForm() {
                     role="radio"
                     aria-checked={active}
                     onClick={() => setEmploymentType(option.value)}
-                    className={`min-h-[44px] rounded-lg border px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                    className={`min-h-[46px] rounded-lg border px-3.5 py-2.5 text-left text-sm font-medium transition-colors active:scale-[0.99] ${
                       active
                         ? "border-primary bg-primary/5 font-semibold text-midnight ring-1 ring-primary"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-surface-light"
@@ -404,7 +407,7 @@ export function BookingForm() {
             </div>
           </fieldset>
 
-          {/* Costo casa & Importo mutuo */}
+          {/* Costo casa & Importo mutuo (text-base on mobile prevents iOS auto-zoom) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label
@@ -425,7 +428,7 @@ export function BookingForm() {
                   onChange={(e) =>
                     setPropertyPriceInput(formatNumberInput(e.target.value))
                   }
-                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-sm tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  className="min-h-[46px] w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-base tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
                   placeholder="es. 220.000"
                 />
               </div>
@@ -451,7 +454,7 @@ export function BookingForm() {
                   onChange={(e) =>
                     setMortgageAmountInput(formatNumberInput(e.target.value))
                   }
-                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-sm tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  className="min-h-[46px] w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-base tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
                   placeholder="es. 175.000"
                 />
               </div>
@@ -491,7 +494,7 @@ export function BookingForm() {
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                className="min-h-[46px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
                 placeholder="Mario Rossi"
               />
             </div>
@@ -510,7 +513,7 @@ export function BookingForm() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                className="min-h-[46px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
                 placeholder="mario.rossi@email.it"
               />
             </div>
@@ -529,7 +532,7 @@ export function BookingForm() {
                 autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+                className="min-h-[46px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base tabular-nums text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
                 placeholder="333 1234567"
               />
             </div>
@@ -547,18 +550,18 @@ export function BookingForm() {
               rows={2}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-midnight outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
               placeholder="Es. prima casa a Inzago, surroga, preferenza telefonica o in ufficio..."
             />
           </div>
 
-          <label className="flex items-start gap-3 rounded-lg border border-slate-200 bg-surface-light px-4 py-3 text-xs leading-relaxed text-muted">
+          <label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-surface-light px-3.5 py-3 text-xs leading-relaxed text-muted sm:px-4">
             <input
               type="checkbox"
               required
               checked={privacyAccepted}
               onChange={(e) => setPrivacyAccepted(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-primary focus:ring-primary/30"
+              className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 text-primary focus:ring-primary/30 sm:h-4 sm:w-4"
             />
             <span>
               Ho letto l&apos;
@@ -584,11 +587,12 @@ export function BookingForm() {
             </div>
           )}
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          {/* Primary Confirm on top on mobile, side-by-side on desktop */}
+          <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:gap-3">
             <Button
               type="button"
               variant="secondary"
-              className="w-full sm:w-auto"
+              className="min-h-[46px] w-full sm:w-auto"
               onClick={() => {
                 setError(null);
                 setStep("datetime");
@@ -599,7 +603,7 @@ export function BookingForm() {
             <Button
               type="submit"
               variant="primary"
-              className="w-full flex-1"
+              className="min-h-[48px] w-full flex-1"
               disabled={submitting || !privacyAccepted}
             >
               {submitting ? (

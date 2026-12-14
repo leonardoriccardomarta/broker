@@ -67,13 +67,13 @@ export function MiniCalendar({
   const canGoPrev = isSameMonth(viewMonth, today) || viewMonth > today;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-surface-light p-4">
-      <div className="mb-3 flex items-center justify-between">
+    <div className="rounded-xl border border-slate-200 bg-surface-light p-3 sm:p-4">
+      <div className="mb-2.5 flex items-center justify-between sm:mb-3">
         <button
           type="button"
           onClick={() => setViewMonth((m) => subMonths(m, 1))}
           disabled={!canGoPrev}
-          className="flex h-9 w-9 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-30"
           aria-label="Mese precedente"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -84,18 +84,18 @@ export function MiniCalendar({
         <button
           type="button"
           onClick={() => setViewMonth((m) => addMonths(m, 1))}
-          className="flex h-9 w-9 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-midnight transition-colors hover:bg-white active:scale-95"
           aria-label="Mese successivo"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 text-center">
+      <div className="grid grid-cols-7 gap-0.5 text-center sm:gap-1">
         {WEEKDAYS.map((day) => (
           <div
             key={day}
-            className="py-1 text-xs font-medium text-muted"
+            className="py-1 text-[11px] font-medium text-muted sm:text-xs"
           >
             {day}
           </div>
@@ -115,7 +115,7 @@ export function MiniCalendar({
               disabled={!available}
               onClick={() => onSelect(key)}
               className={[
-                "relative mx-auto flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium tabular-nums transition-colors",
+                "relative mx-auto flex h-10 w-full max-w-[40px] items-center justify-center rounded-lg text-sm font-medium tabular-nums transition-colors active:scale-95",
                 !inMonth && "text-slate-300",
                 inMonth && !available && "cursor-not-allowed text-slate-300",
                 inMonth &&

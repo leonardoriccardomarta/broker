@@ -11,10 +11,10 @@ import {
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-midnight pb-20 text-slate-300 md:pb-10">
-      <SectionContainer className="py-12 md:py-14">
+    <footer className="border-t border-slate-800 bg-midnight pb-28 text-slate-300 md:pb-10">
+      <SectionContainer className="py-10 sm:py-12 md:py-14">
         {/* Top Row: MutuInzago Wordmark + Quiet Navigation */}
-        <div className="flex flex-col gap-6 border-b border-slate-800 pb-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 border-b border-slate-800 pb-7 sm:pb-8 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
             <Link
               href="/"
@@ -29,7 +29,7 @@ export function Footer() {
 
           <nav
             aria-label="Link footer"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300"
+            className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-medium text-slate-300 sm:gap-x-6 sm:gap-y-2"
           >
             {NAV_LINKS.map((item) => (
               <a

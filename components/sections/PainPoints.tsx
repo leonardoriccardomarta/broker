@@ -22,9 +22,9 @@ export function PainPoints() {
             <div className="group relative aspect-[16/9] overflow-hidden rounded-xl border border-slate-200 bg-midnight shadow-card sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[420px]">
               <img
                 src={EDITORIAL_IMAGES.advisory}
-                alt="Scrivania dello studio di consulenza mutui con planimetria immobiliare e prospetto di confronto banche"
+                alt="Interno del nostro ufficio di consulenza mutui a Inzago con scrivania e materiali informativi"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                className="h-full w-full object-cover object-[50%_58%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/35 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">

@@ -52,7 +52,7 @@ export const LEGAL_ADVISORS = [
 export const EDITORIAL_IMAGES = {
   hero: "/assets/aistudio/tierra-mallorca-rgJ1J8SDEAY-unsplash_0c72bd07.jpg",
   couple: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__5__ba7bcdd8.jpeg",
-  advisory: "/images/editorial/advisory-office-desk.jpg",
+  advisory: "/assets/aistudio/WhatsApp_Image_2026-12-11_at_12.07.19_119cc30a.jpeg",
   planning: "/assets/aistudio/tu-n-123-69K2AGQc_Yw-unsplash_4348ec0f.jpg",
 } as const;
 

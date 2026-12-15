@@ -38,7 +38,7 @@ export function Team() {
                         src={member.photo}
                         alt={`${member.name} – ${member.role}`}
                         referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover object-top"
+                        className={`h-full w-full object-cover ${member.photoPosition}`}
                       />
                     </div>
                     <div className="min-w-0">
@@ -118,12 +118,14 @@ export function Team() {
                   <div className="grid flex-1 lg:grid-cols-12">
                     {/* Portrait Slot */}
                     <div className="relative aspect-[4/4] overflow-hidden bg-midnight lg:col-span-5 lg:aspect-auto lg:min-h-full">
-                      <img
-                        src={member.photo}
-                        alt={`${member.name} – ${member.role}`}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                      />
+                      <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
+                        <img
+                          src={member.photo}
+                          alt={`${member.name} – ${member.role}`}
+                          referrerPolicy="no-referrer"
+                          className={`h-full w-full object-cover ${member.desktopPhotoClass}`}
+                        />
+                      </div>
                     </div>
 
                     {/* Bio & Direct Contact */}

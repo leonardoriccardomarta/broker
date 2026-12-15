@@ -24,7 +24,7 @@ export function ConsultantIntro({
             alt={m.name}
             width={imgSize}
             height={imgSize}
-            className="rounded-full object-cover object-top ring-2 ring-white shadow-soft"
+            className={`rounded-full object-cover ${m.photoPosition} ring-2 ring-white shadow-soft`}
           />
         ))}
       </div>

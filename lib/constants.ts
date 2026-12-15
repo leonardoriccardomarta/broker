@@ -50,10 +50,10 @@ export const LEGAL_ADVISORS = [
 ] as const;
 
 export const EDITORIAL_IMAGES = {
-  hero: "/images/editorial/hero-italian-home.jpg",
+  hero: "/assets/aistudio/tierra-mallorca-rgJ1J8SDEAY-unsplash_0c72bd07.jpg",
   couple: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__5__ba7bcdd8.jpeg",
   advisory: "/images/editorial/advisory-office-desk.jpg",
-  planning: "/images/editorial/credit-planning-keys.jpg",
+  planning: "/assets/aistudio/tu-n-123-69K2AGQc_Yw-unsplash_4348ec0f.jpg",
 } as const;
 
 export const CLIENT_GALLERY = [
@@ -77,12 +77,12 @@ export const CLIENT_GALLERY = [
   },
   {
     id: "famiglia-ufficio",
-    src: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.17__1__8743042b.jpeg",
+    src: "/assets/aistudio/2_22b770ed.jpeg",
     alt: "Filippo Carriero insieme a una famiglia seguita per l'acquisto della prima casa in Martesana",
     caption: "Famiglie seguite passo dopo passo",
     location: "Martesana · Milano e Bergamo",
     tag: "Prima casa",
-    objectPosition: "object-top",
+    objectPosition: "object-[50%_55%]",
   },
 ] as const;
 
@@ -174,7 +174,9 @@ export const TEAM_MEMBERS = [
     territory: "Inzago, Martesana e provincia di Milano",
     bio: "Specializzato in mutui acquisto prima casa, garanzie CONSAP Under 36 e analisi di prefattibilità per famiglie e giovani coppie.",
     focus: ["Mutuo Prima Casa", "Garanzia CONSAP Under 36", "Prefattibilità"],
-    photo: "/assets/aistudio/WhatsApp_Image_2026-12-14_at_14.35.16__1__691800ae.jpeg",
+    photo: "/assets/aistudio/1_745fead6.jpeg",
+    photoPosition: "object-[50%_68%]",
+    desktopPhotoClass: "object-[50%_68%] lg:scale-[1.42] lg:origin-[50%_88%]",
     initials: "FC",
   },
   {
@@ -185,6 +187,8 @@ export const TEAM_MEMBERS = [
     bio: "Affianca clienti privati, lavoratori autonomi e pensionati nella scelta del finanziamento più sostenibile, dalla surroga al consolidamento debiti.",
     focus: ["Surroga e Rinegoziazione", "Autonomi e Partite IVA", "Consolidamento"],
     photo: "/team/marco-gorla-avatar.jpg",
+    photoPosition: "object-top",
+    desktopPhotoClass: "object-top",
     initials: "MG",
   },
 ] as const;
@@ -249,7 +253,7 @@ export const SERVICES = [
     ],
     featured: false,
     image: EDITORIAL_IMAGES.planning,
-    imageAlt: "Chiavi di casa, planimetria e pianificazione finanziaria su tavolo in travertino",
+    imageAlt: "Stretta di mano in consulenza con chiavi e modello di casa sulla scrivania",
   },
 ] as const;
 

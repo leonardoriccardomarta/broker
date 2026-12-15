@@ -94,7 +94,7 @@ export function Hero() {
               <div className="group animate-image-settle relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-midnight shadow-card sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[450px]">
                 <img
                   src={EDITORIAL_IMAGES.hero}
-                  alt="Interno luminoso di un appartamento moderno in Lombardia con chiavi di casa sul tavolo in travertino"
+                  alt="Casetta in miniatura con portachiavi e chiavi della nuova casa su scrivania in legno"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                 />
